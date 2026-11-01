@@ -7,13 +7,7 @@ import { transition, useHoverCapable } from "@/lib/motion";
 import type { Project } from "@/lib/content";
 
 /** Placeholder cover until real screenshots exist. */
-export function ProjectCover({
-  title,
-  className = "",
-}: {
-  title: string;
-  className?: string;
-}) {
+export function ProjectCover({ title, className = "" }: { title: string; className?: string }) {
   return (
     <div
       className={`visual-shell relative overflow-hidden border-b border-border ${className}`}
@@ -91,6 +85,7 @@ export function ProjectCard({
           transition,
         }
       : {};
+  const coverShape = featured ? "aspect-[16/9]" : "aspect-[16/8]";
 
   return (
     <motion.article
@@ -98,10 +93,16 @@ export function ProjectCard({
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface/60 transition-colors hover:border-accent/40"
     >
       <Link to="/projects/$slug" params={{ slug: project.slug }}>
-        <ProjectCover
-          title={project.title}
-          className={featured ? "aspect-[16/9]" : "aspect-[16/8]"}
-        />
+        {project.coverImageUrl ? (
+          <img
+            src={project.coverImageUrl}
+            alt={`${project.title} cover`}
+            loading="lazy"
+            className={`w-full border-b border-border object-cover ${coverShape}`}
+          />
+        ) : (
+          <ProjectCover title={project.title} className={coverShape} />
+        )}
       </Link>
       <div className={`flex flex-1 flex-col ${featured ? "p-6" : "p-4"}`}>
         <Link
@@ -113,9 +114,7 @@ export function ProjectCard({
         >
           {project.title}
         </Link>
-        <p className="mt-2 text-small text-muted-foreground">
-          {project.impact}
-        </p>
+        <p className="mt-2 text-small text-muted-foreground">{project.impact}</p>
         <div className={featured ? "mt-4" : "mt-3"}>
           <StackTags tags={project.stack.slice(0, 4)} />
         </div>
