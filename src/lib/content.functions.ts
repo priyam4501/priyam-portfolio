@@ -17,7 +17,7 @@ export const getProjectsData = createServerFn({ method: "GET" }).handler(async (
 );
 
 export const getProjectDetail = createServerFn({ method: "GET" })
-  .inputValidator((data) => z.object({ slug: z.string() }).parse(data))
+  .validator((data) => z.object({ slug: z.string() }).parse(data))
   .handler(async ({ data }) => fetchProjectDetail(data.slug));
 
 export const getExperienceData = createServerFn({ method: "GET" }).handler(async () =>
