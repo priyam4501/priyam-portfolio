@@ -137,30 +137,40 @@ html[data-theme="light"] body:has(.site) {
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
-.nav-link {
+.nav-list {
   position: relative;
+}
+.nav-link {
   padding-block: 0.3rem;
   color: var(--muted-foreground);
   text-decoration: none;
   transition: color 0.2s;
 }
 .nav-link:hover,
-.nav-link[aria-current] {
+.nav-link:focus-visible,
+.nav-link[data-active] {
   color: var(--foreground);
 }
-.nav-link::after {
-  content: "";
+/* One bar that slides to the hovered / focused / active link. */
+.nav-ind {
   position: absolute;
-  inset: auto 0 -2px 0;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 0.35s var(--ease-out);
+  left: 0;
+  top: calc(100% + 1px);
+  width: var(--w, 0px);
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+  transform: translateX(var(--x, 0px));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.45s var(--ease-out),
+    width 0.45s var(--ease-out),
+    opacity 0.25s;
 }
-.nav-link:hover::after,
-.nav-link[aria-current]::after {
-  transform: scaleX(1);
+.nav-ind[data-show] {
+  opacity: 1;
 }
 .theme-toggle {
   display: grid;
@@ -185,7 +195,7 @@ html[data-theme="light"] body:has(.site) {
   .scroll-bar {
     display: none;
   }
-  .nav-link::after,
+  .nav-ind,
   .theme-toggle {
     transition: none;
   }
