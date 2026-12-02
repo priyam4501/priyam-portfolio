@@ -117,9 +117,9 @@ function ProjectsPage() {
   const { projects } = Route.useLoaderData();
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="site min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6 pb-24 pt-32">
+      <main id="main" className="mx-auto max-w-5xl px-6 pb-24 pt-32">
         <p className="label-mono">Index / Work</p>
         <h1 className="mt-3 text-h2">All Projects</h1>
         <p className="mt-3 max-w-lg text-muted-foreground">
