@@ -8,7 +8,7 @@ A personal portfolio site for Priyam Singh, a Java Full-Stack Developer. Built t
 - **Language:** TypeScript
 - **UI:** React 19, Tailwind CSS v4
 - **Motion:** Framer Motion
-- **Backend / Auth:** Lovable Cloud (Supabase)
+- **Backend / Auth:** Supabase
 - **Deployment:** Vercel
 
 ## Getting Started
