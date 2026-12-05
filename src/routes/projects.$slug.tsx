@@ -42,9 +42,9 @@ export const Route = createFileRoute("/projects/$slug")({
     </div>
   ),
   notFoundComponent: () => (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="site min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6 pb-24 pt-32">
+      <main id="main" className="mx-auto max-w-5xl px-6 pb-24 pt-32">
         <p className="label-mono">404</p>
         <h1 className="mt-3 text-h2">Project not found</h1>
         <p className="mt-3 text-muted-foreground">
@@ -114,9 +114,9 @@ function ProjectDetailPage() {
       : ["dashboard", "api_view", "deploy_flow"];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="site min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6 pb-24 pt-32">
+      <main id="main" className="mx-auto max-w-5xl px-6 pb-24 pt-32">
         {/* Hero */}
         <nav className="label-mono text-[0.65rem]" aria-label="Breadcrumb">
           <Link to="/projects" className="transition-colors hover:text-accent">

@@ -1,88 +1,124 @@
-import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
-import { EASE } from "@/lib/motion";
+import { ScrollProgress } from "./scroll-progress";
+import { ThemeToggle } from "./theme-toggle";
 
 const NAV_LINKS = [
-  { id: "home", label: "Home" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
+  { id: "story", label: "Process" },
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ] as const;
 
+/** After a click, ignore scroll-spy while the page scrolls to the target. */
+const CLICK_LOCK_MS = 1100;
+
+/** Which nav item to highlight on pages other than the home route. */
+function sectionForPath(pathname: string): string | undefined {
+  if (pathname.startsWith("/projects")) return "work";
+  if (pathname.startsWith("/contact")) return "contact";
+  return undefined;
+}
+
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>("home");
-  const reduced = useReducedMotion() ?? false;
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
+  const [spied, setSpied] = useState<string>("");
+  const [bar, setBar] = useState({ x: 0, w: 0, show: false });
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const lockUntil = useRef(0);
+
+  // Highlight the section under the middle of the screen (home page only).
+  useEffect(() => {
+    if (!isHome) return;
+    const targets = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    const spy = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && Date.now() >= lockUntil.current) setSpied(entry.target.id);
+        }),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    targets.forEach((el) => spy.observe(el));
+    return () => spy.disconnect();
+  }, [isHome]);
+
+  const active = isHome ? spied : sectionForPath(pathname);
+  const target = active;
+
+  // Slide the bar under the active link (set by clicking or by scrolling).
+  const measure = useCallback(() => {
+    const el = target ? linkRefs.current[target] : null;
+    if (!el || el.offsetWidth === 0) {
+      setBar((prev) => (prev.show ? { ...prev, show: false } : prev));
+      return;
+    }
+    setBar({ x: el.offsetLeft, w: el.offsetWidth, show: true });
+  }, [target]);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 8);
-      const line = window.innerHeight * 0.4;
-      let current: string = NAV_LINKS[0].id;
-      for (const link of NAV_LINKS) {
-        const el = document.getElementById(link.id);
-        if (el && el.getBoundingClientRect().top <= line) current = link.id;
-      }
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    measure();
+    window.addEventListener("resize", measure);
+    void document.fonts?.ready.then(measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
 
   return (
-    <motion.header
-      initial={false}
-      animate={{
-        backgroundColor: scrolled ? "rgba(8, 10, 13, 0.8)" : "rgba(8, 10, 13, 0)",
-        borderBottomColor: scrolled ? "var(--color-border)" : "rgba(0, 0, 0, 0)",
-        backdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
-      }}
-      transition={{ duration: 0.3, ease: EASE }}
-      className="fixed inset-x-0 top-0 z-50 border-b"
-    >
-      <motion.nav
-        initial={false}
-        animate={{ height: scrolled ? 56 : 64 }}
-        transition={{ duration: 0.3, ease: EASE }}
-        className="mx-auto flex max-w-5xl items-center justify-between px-6"
-      >
-        <a
-          href="#home"
-          className="font-display text-h6 font-semibold tracking-tight text-foreground"
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <ScrollProgress />
+      <header className="site-nav">
+        <nav
+          aria-label="Primary"
+          className="mx-auto flex h-16 w-[min(1100px,100%-2.5rem)] items-center justify-between"
         >
-          Priyam<span className="text-accent">.</span>Singh
-        </a>
-        <ul className="flex items-center gap-1 sm:gap-2">
-          {NAV_LINKS.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                aria-current={active === link.id ? "true" : undefined}
-                className={`relative block px-3 py-2 text-small transition-colors ${
-                  active === link.id
-                    ? "text-accent"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {link.label}
-                {active === link.id && (
-                  <motion.span
-                    layoutId="nav-underline"
-                    className="absolute inset-x-3 -bottom-0.5 h-px bg-accent"
-                    transition={
-                      reduced
-                        ? { duration: 0 }
-                        : { duration: 0.35, ease: EASE }
-                    }
-                  />
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </motion.nav>
-    </motion.header>
+          <Link
+            to="/"
+            hash="home"
+            className="font-extrabold tracking-tight text-foreground no-underline"
+          >
+            <span className="hidden sm:inline">Priyam Singh</span>
+            <span className="sm:hidden" aria-label="Priyam Singh">
+              PS
+            </span>
+          </Link>
+          <div className="flex items-center gap-4 sm:gap-5">
+            <ul className="nav-list m-0 flex list-none items-center gap-3 p-0 sm:gap-6">
+              {NAV_LINKS.map((link) => (
+                <li key={link.id}>
+                  <Link
+                    ref={(el) => {
+                      linkRefs.current[link.id] = el;
+                    }}
+                    to="/"
+                    hash={link.id}
+                    data-active={active === link.id ? "" : undefined}
+                    className="nav-link text-[0.85rem] sm:text-[0.95rem]"
+                    onClick={() => {
+                      lockUntil.current = Date.now() + CLICK_LOCK_MS;
+                      setSpied(link.id);
+                    }}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li
+                aria-hidden="true"
+                className="nav-ind"
+                data-show={bar.show ? "" : undefined}
+                style={{ "--x": `${bar.x}px`, "--w": `${bar.w}px` } as CSSProperties}
+              />
+            </ul>
+            <ThemeToggle />
+          </div>
+        </nav>
+      </header>
+    </>
   );
 }

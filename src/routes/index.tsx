@@ -1,13 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { useRef } from "react";
+
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/home/hero";
-import { About } from "@/components/home/about";
-import { Skills } from "@/components/home/skills";
-import { FeaturedProjects } from "@/components/home/featured-projects";
-import { ExperiencePreview } from "@/components/home/experience-preview";
-import { ContactCta } from "@/components/home/contact-cta";
+import { Marquees } from "@/components/home/marquees";
+import { Manifesto } from "@/components/home/manifesto";
+import { Story } from "@/components/home/story";
+import { CaseStudy } from "@/components/home/case-study";
+import { SelectedWork } from "@/components/home/selected-work";
+import { AboutStats } from "@/components/home/about-stats";
+import { ContactBlock } from "@/components/home/contact-block";
+import { useHomeEffects } from "@/components/home/use-home-effects";
 import { getHomeData } from "@/lib/content.functions";
 
 export const Route = createFileRoute("/")({
@@ -43,22 +48,32 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { profile, featured, skills, roles, socials, resume, projectCount } =
     Route.useLoaderData();
+  const rootRef = useRef<HTMLDivElement>(null);
+  useHomeEffects(rootRef);
+
+  const email =
+    profile?.email ??
+    socials.find((s) => s.url.startsWith("mailto:"))?.url.replace("mailto:", "") ??
+    null;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div ref={rootRef} className="site home min-h-screen bg-background text-foreground">
+      <div className="cur" aria-hidden="true" />
       <Navbar />
-      <main>
-        <Hero profile={profile} resume={resume} />
-        <About
+      <main id="main">
+        <Hero profile={profile} />
+        <Marquees skills={skills} projects={featured} />
+        <Manifesto />
+        <Story />
+        <CaseStudy project={featured[0]} />
+        <SelectedWork projects={featured} />
+        <AboutStats
           profile={profile}
           roles={roles}
+          skillCount={skills.length}
           projectCount={projectCount}
-          skills={skills}
         />
-        <Skills skills={skills} />
-        <FeaturedProjects projects={featured} />
-        <ExperiencePreview roles={roles} />
-        <ContactCta socials={socials} />
+        <ContactBlock email={email} resume={resume} />
       </main>
       <Footer />
     </div>

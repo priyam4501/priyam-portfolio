@@ -74,8 +74,7 @@ export async function fetchHomeData() {
       .from("experience")
       .select("id,company,role,location,start_date,end_date,description,stack_tags")
       .eq("is_published", true)
-      .order("display_order", { ascending: true })
-      .limit(3),
+      .order("display_order", { ascending: true }),
     db
       .from("social_links")
       .select("platform,url")
