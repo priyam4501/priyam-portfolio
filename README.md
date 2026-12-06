@@ -36,10 +36,8 @@ Create a `.env` file at the project root with the following variables:
 ```env
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=your-anon-key
-VITE_SUPABASE_PROJECT_ID=your-project-id
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_PUBLISHABLE_KEY=your-anon-key
-SUPABASE_PROJECT_ID=your-project-id
 ```
 
 ### Development

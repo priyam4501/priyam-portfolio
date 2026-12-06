@@ -20,10 +20,10 @@ Run these files in order in the new project's **SQL Editor**.
 7. Paste that UUID into `04_admin_user.sql` and Run.
 8. Re-upload any files that lived in the old storage buckets (cover images, resume PDF) and fix the stored URLs in `projects.cover_image_url` / `resume_versions.file_url`.
 9. Update env vars locally (`.env`) and in Vercel:
-   - `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`
-   - `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID`
+   - `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
+   - `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`
    (Project URL and the publishable/anon key come from Settings → API.)
-10. Run `bun run dev` locally, verify the public pages and `/admin/login`, then redeploy on Vercel.
+10. Run `npm run dev` locally, verify the public pages and `/admin/login`, then redeploy on Vercel.
 
 ## Notes
 
