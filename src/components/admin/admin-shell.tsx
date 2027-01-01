@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { VerseToggle } from "@/components/devverse/verse-toggle";
 import { supabase } from "@/integrations/supabase/client";
 
 const NAV = [
@@ -25,17 +26,9 @@ const NAV = [
   { label: "Resume", icon: FileText, to: "/admin/resume", exact: false },
 ] as const;
 
+const navItemClass = "admin-nav-link flex items-center gap-2 px-3 py-2 transition";
 
-const navItemClass =
-  "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition";
-
-export function AdminShell({
-  email,
-  children,
-}: {
-  email: string;
-  children: ReactNode;
-}) {
+export function AdminShell({ email, children }: { email: string; children: ReactNode }) {
   const navigate = useNavigate();
   const router = useRouter();
 
@@ -46,7 +39,7 @@ export function AdminShell({
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground md:flex">
+    <div className="dv-page dv-admin min-h-screen bg-background text-foreground md:flex">
       <aside className="border-b border-border bg-surface/40 md:min-h-screen md:w-60 md:border-b-0 md:border-r">
         <div className="px-5 py-5">
           <p className="label-mono text-accent">Admin</p>
@@ -83,14 +76,17 @@ export function AdminShell({
       <div className="flex-1">
         <header className="flex items-center justify-between border-b border-border px-6 py-4">
           <span className="label-mono text-muted-foreground">{email}</span>
-          <button
-            type="button"
-            onClick={signOut}
-            className="flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm transition hover:border-accent hover:text-accent"
-          >
-            <LogOut className="size-4" aria-hidden />
-            Sign Out
-          </button>
+          <div className="flex items-center gap-3">
+            <VerseToggle />
+            <button
+              type="button"
+              onClick={signOut}
+              className="flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm transition hover:border-accent hover:text-accent"
+            >
+              <LogOut className="size-4" aria-hidden />
+              Sign Out
+            </button>
+          </div>
         </header>
         <main className="px-6 py-8">{children}</main>
       </div>

@@ -147,7 +147,7 @@ function AdminProfile() {
       <AdminPageHeader title="Profile" description="The singleton row powering the whole site." />
 
       {error && (
-        <p role="alert" className="mt-6 text-sm text-red-400">
+        <p role="alert" className="mt-6 text-sm text-destructive">
           {(error as Error).message}
         </p>
       )}

@@ -31,7 +31,7 @@ function EditProjectPage() {
       <div className="mt-6">
         {isLoading && <p className="text-sm text-muted-foreground">Loading project…</p>}
         {error && (
-          <p role="alert" className="text-sm text-red-400">
+          <p role="alert" className="text-sm text-destructive">
             {(error as Error).message}
           </p>
         )}

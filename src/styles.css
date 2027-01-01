@@ -4,6 +4,7 @@
 @import "./components/devverse/tokens.css";
 @import "./components/devverse/page.css";
 @import "./components/devverse/sections.css";
+@import "./components/devverse/admin.css";
 
 @custom-variant dark (&:is(.dark *));
 

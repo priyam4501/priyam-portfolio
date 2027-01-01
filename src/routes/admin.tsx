@@ -21,7 +21,7 @@ export const Route = createFileRoute("/admin")({
   pendingMs: 0,
   pendingComponent: AdminSkeleton,
   errorComponent: ({ error }) => (
-    <div role="alert" className="p-10 text-sm text-red-400">
+    <div role="alert" className="dv-page dv-admin p-10 text-sm text-destructive">
       {error.message}
     </div>
   ),
