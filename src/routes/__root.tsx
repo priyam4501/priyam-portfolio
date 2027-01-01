@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
+import { Airlock } from "@/components/devverse/airlock";
 import { VERSE_INIT_SCRIPT } from "@/components/devverse/verse";
 import { EASE } from "@/lib/motion";
 
@@ -151,6 +152,7 @@ function RootComponent() {
           <Outlet />
         </motion.div>
       </AnimatePresence>
+      {!pathname.startsWith("/admin") && <Airlock />}
       <Toaster position="bottom-right" />
     </QueryClientProvider>
   );
