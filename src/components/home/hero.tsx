@@ -73,7 +73,7 @@ export function Hero({ profile, resume }: { profile: Profile | null; resume: Res
             <motion.a
               {...press}
               href="#projects"
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-small font-medium text-primary-foreground transition-colors hover:bg-primary/85"
+              className="magnetic inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-small font-medium text-primary-foreground transition-colors hover:bg-primary/85"
             >
               View Projects
               <ArrowRight className="size-4" />
@@ -83,7 +83,7 @@ export function Hero({ profile, resume }: { profile: Profile | null; resume: Res
                 {...press}
                 href={resume.fileUrl}
                 download
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-surface px-5 text-small font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+                className="magnetic inline-flex h-10 items-center gap-2 rounded-md border border-border bg-surface px-5 text-small font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
               >
                 <Download className="size-4" />
                 Download Resume

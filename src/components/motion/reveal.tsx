@@ -1,7 +1,11 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-import { fadeUp, staggerContainer, transition, viewportOnce } from "@/lib/motion";
+import { staggerContainer, transition } from "@/lib/motion";
+
+// Dev-Verse reveal: 26px rise over 0.85s, starting when 12% is visible.
+const viewport = { once: true, amount: 0.12 } as const;
+const revealTransition = { duration: 0.85, ease: [0.16, 1, 0.3, 1] } as const;
 
 /**
  * Staggered section entry: children fade in with a small upward slide the
@@ -30,7 +34,7 @@ export function Reveal({
       variants={staggerContainer(stagger, delay)}
       initial="hidden"
       whileInView="show"
-      viewport={viewportOnce}
+      viewport={viewport}
     >
       {children}
     </Component>
@@ -42,7 +46,7 @@ export function RevealItem({
   children,
   className,
   as = "div",
-  distance = 12,
+  distance = 26,
   ...rest
 }: {
   children: ReactNode;
@@ -56,7 +60,14 @@ export function RevealItem({
   const reduced = useReducedMotion();
   const Component = motion[as];
   return (
-    <Component {...rest} className={className} variants={fadeUp(distance, reduced ?? false)}>
+    <Component
+      {...rest}
+      className={className}
+      variants={{
+        hidden: { opacity: 0, y: reduced ? 0 : distance },
+        show: { opacity: 1, y: 0, transition: revealTransition },
+      }}
+    >
       {children}
     </Component>
   );

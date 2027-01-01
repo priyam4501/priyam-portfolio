@@ -13,6 +13,7 @@ import type { ReactNode } from "react";
 
 import { Airlock } from "@/components/devverse/airlock";
 import { Atmosphere } from "@/components/devverse/atmosphere";
+import { Cursor } from "@/components/devverse/cursor";
 import { VERSE_INIT_SCRIPT } from "@/components/devverse/verse";
 import { EASE } from "@/lib/motion";
 
@@ -157,6 +158,7 @@ function RootComponent() {
         <>
           <Atmosphere showCore={pathname === "/"} />
           <Airlock />
+          <Cursor />
         </>
       )}
       <Toaster position="bottom-right" />
