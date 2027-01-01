@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./components/devverse/tokens.css";
+@import "./components/devverse/page.css";
 
 @custom-variant dark (&:is(.dark *));
 

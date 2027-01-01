@@ -46,7 +46,7 @@ function ContactPage() {
   const { socials, resume } = Route.useLoaderData();
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="dv-page min-h-screen bg-background text-foreground">
       <Navbar />
       <main className="mx-auto max-w-5xl px-6 pb-24 pt-32">
         <p className="label-mono">Say hello</p>

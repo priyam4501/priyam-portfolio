@@ -45,7 +45,7 @@ function Index() {
     Route.useLoaderData();
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="dv-page min-h-screen bg-background text-foreground">
       <Navbar />
       <main>
         <Hero profile={profile} resume={resume} />
@@ -55,8 +55,8 @@ function Index() {
           projectCount={projectCount}
           skills={skills}
         />
-        <Skills skills={skills} />
         <FeaturedProjects projects={featured} />
+        <Skills skills={skills} />
         <ExperiencePreview roles={roles} />
         <ContactCta socials={socials} />
       </main>

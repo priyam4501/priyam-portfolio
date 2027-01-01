@@ -1,0 +1,73 @@
+/* Dev-Verse tokens, copied from Dev-Verse styles/main.css. Fonts are prefixed --dv- to avoid Tailwind's --font-*. */
+:root {
+  /* Core Surfaces */
+  --bg-void: #09090b;
+  --bg-surface: #111114;
+  --bg-elevated: #17171c;
+  --bg-glass: rgba(13, 13, 17, 0.72);
+
+  /* Typography & Ink */
+  --ink-primary: #f4f2ed;
+  --ink-secondary: #a1a09a;
+  --ink-muted: #676661;
+
+  /* Surgical Accents */
+  --accent-solar: #ff4d1c;
+  --accent-amber: #d4a853;
+  --accent-emerald: #3ecf8e;
+
+  /* Hairlines & Borders */
+  --line-subtle: rgba(244, 242, 237, 0.08);
+  --line-medium: rgba(244, 242, 237, 0.16);
+  --line-strong: rgba(244, 242, 237, 0.28);
+
+  /* Typography */
+  --dv-font-display: "Syne", sans-serif;
+  --dv-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --dv-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Layout */
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-height: 72px;
+}
+
+/* ==========================================================================
+   DEV-VERSE MODES: SPACE (DEFAULT) / DARK / LIGHT
+   ========================================================================== */
+
+[data-verse="dark"] {
+  --bg-void: #0b0b0f;
+  --bg-surface: #14141a;
+  --bg-elevated: #1c1c24;
+  --bg-glass: rgba(20, 20, 26, 0.92);
+  --ink-primary: #f4f2ed;
+  --ink-secondary: #a8a7a2;
+  --ink-muted: #6e6d68;
+  --accent-solar: #ff4d1c;
+  --accent-amber: #d4a853;
+  --accent-emerald: #3ecf8e;
+  --line-subtle: rgba(244, 242, 237, 0.08);
+  --line-medium: rgba(244, 242, 237, 0.16);
+  --line-strong: rgba(244, 242, 237, 0.28);
+}
+
+[data-verse="light"] {
+  --bg-void: #f7f7f4;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efeee9;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --ink-primary: #141418;
+  --ink-secondary: #4a4950;
+  --ink-muted: #72717a;
+  --accent-solar: #e63b10;
+  --accent-amber: #b45309;
+  --accent-emerald: #059669;
+  --line-subtle: rgba(20, 20, 24, 0.1);
+  --line-medium: rgba(20, 20, 24, 0.2);
+  --line-strong: rgba(20, 20, 24, 0.34);
+}

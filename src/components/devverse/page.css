@@ -1,0 +1,48 @@
+/* Public pages only: feed Dev-Verse tokens into the existing theme variables. */
+.dv-page {
+  --background: var(--bg-void);
+  --foreground: var(--ink-primary);
+  --surface: var(--bg-surface);
+  --surface-foreground: var(--ink-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--ink-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--ink-primary);
+  --primary: var(--accent-solar);
+  --primary-foreground: var(--bg-void);
+  --secondary: var(--bg-elevated);
+  --secondary-foreground: var(--ink-primary);
+  --muted: var(--bg-elevated);
+  --muted-foreground: var(--ink-secondary);
+  --accent: var(--accent-solar);
+  --accent-foreground: var(--bg-void);
+  --border: var(--line-subtle);
+  --input: var(--line-medium);
+  --ring: var(--accent-solar);
+  --font-display: var(--dv-font-display);
+  --font-sans: var(--dv-font-sans);
+  --font-mono: var(--dv-font-mono);
+
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: var(--dv-font-sans);
+  color-scheme: dark;
+}
+
+[data-verse="light"] .dv-page {
+  color-scheme: light;
+}
+
+body:has(.dv-page) {
+  background-color: var(--bg-void);
+}
+
+.dv-page ::selection {
+  background: var(--accent-solar);
+  color: var(--bg-void);
+}
+
+.dv-page :focus-visible {
+  outline: 2px solid var(--accent-solar);
+  outline-offset: 3px;
+}

@@ -1,88 +1,86 @@
-import { motion, useReducedMotion } from "motion/react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import { EASE } from "@/lib/motion";
+import { VerseToggle } from "@/components/devverse/verse-toggle";
+import "@/components/devverse/layout.css";
 
-const NAV_LINKS = [
-  { id: "home", label: "Home" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
+const SECTORS = [
+  { id: "home", sector: "SEC-00 // ORIGIN", label: "" },
+  { id: "about", sector: "SEC-01 // MANIFESTO", label: "01.Manifesto" },
+  { id: "projects", sector: "SEC-02 // ARTIFACTS", label: "02.Artifacts" },
+  { id: "skills", sector: "SEC-03 // SYSTEMS", label: "03.Systems" },
+  { id: "experience", sector: "SEC-04 // ORBIT LOG", label: "04.Orbit" },
+  { id: "contact", sector: "SEC-05 // TRANSMIT", label: "05.Transmit" },
 ] as const;
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>("home");
-  const reduced = useReducedMotion() ?? false;
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [scrolled, setScrolled] = useState("home");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
-      const line = window.innerHeight * 0.4;
-      let current: string = NAV_LINKS[0].id;
-      for (const link of NAV_LINKS) {
-        const el = document.getElementById(link.id);
-        if (el && el.getBoundingClientRect().top <= line) current = link.id;
+      const triggerY = window.innerHeight * 0.35;
+      let current = "home";
+      for (const { id } of SECTORS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= triggerY) current = id;
       }
-      setActive(current);
+      setScrolled(current);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
+
+  // Inner pages highlight the section they belong to.
+  const active = pathname === "/" ? scrolled : (pathname.split("/")[1] ?? "home");
+  const readout = SECTORS.find((s) => s.id === active)?.sector ?? SECTORS[0].sector;
+
+  const links = SECTORS.slice(1).map(({ id, label }) => (
+    <Link
+      key={id}
+      to="/"
+      hash={id}
+      activeOptions={{ includeHash: true }}
+      className={active === id ? "hud-link is-active" : "hud-link"}
+      onClick={() => setOpen(false)}
+    >
+      {label}
+    </Link>
+  ));
 
   return (
-    <motion.header
-      initial={false}
-      animate={{
-        backgroundColor: scrolled ? "rgba(8, 10, 13, 0.8)" : "rgba(8, 10, 13, 0)",
-        borderBottomColor: scrolled ? "var(--color-border)" : "rgba(0, 0, 0, 0)",
-        backdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
-      }}
-      transition={{ duration: 0.3, ease: EASE }}
-      className="fixed inset-x-0 top-0 z-50 border-b"
-    >
-      <motion.nav
-        initial={false}
-        animate={{ height: scrolled ? 56 : 64 }}
-        transition={{ duration: 0.3, ease: EASE }}
-        className="mx-auto flex max-w-5xl items-center justify-between px-6"
-      >
-        <a
-          href="#home"
-          className="font-display text-h6 font-semibold tracking-tight text-foreground"
+    <header className="hud-nav">
+      <Link to="/" hash="home" className="hud-brand" aria-label="Priyam Singh, home">
+        <span className="hud-mark">PS</span>
+        <span className="hud-identity">
+          <span className="hud-name">Priyam Singh</span>
+          <span className="hud-sector">{readout}</span>
+        </span>
+      </Link>
+
+      <nav className="hud-links" aria-label="Primary Navigation">
+        {links}
+      </nav>
+
+      <div className="hud-actions">
+        <VerseToggle />
+        <button
+          type="button"
+          className="hud-mobile-toggle"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
         >
-          Priyam<span className="text-accent">.</span>Singh
-        </a>
-        <ul className="flex items-center gap-1 sm:gap-2">
-          {NAV_LINKS.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                aria-current={active === link.id ? "true" : undefined}
-                className={`relative block px-3 py-2 text-small transition-colors ${
-                  active === link.id
-                    ? "text-accent"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {link.label}
-                {active === link.id && (
-                  <motion.span
-                    layoutId="nav-underline"
-                    className="absolute inset-x-3 -bottom-0.5 h-px bg-accent"
-                    transition={
-                      reduced
-                        ? { duration: 0 }
-                        : { duration: 0.35, ease: EASE }
-                    }
-                  />
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </motion.nav>
-    </motion.header>
+          {open ? "Close" : "Menu"}
+        </button>
+      </div>
+
+      {open && (
+        <nav className="hud-menu" aria-label="Mobile Navigation">
+          {links}
+        </nav>
+      )}
+    </header>
   );
 }
