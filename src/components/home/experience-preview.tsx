@@ -29,7 +29,7 @@ const EDUCATION = [
   },
 ];
 
-export function ExperiencePreview({ roles }: { roles: Role[] }) {
+export function OrbitTimeline({ roles }: { roles: Role[] }) {
   const entries = [
     ...roles.map((role) => ({
       id: role.id,
@@ -43,20 +43,10 @@ export function ExperiencePreview({ roles }: { roles: Role[] }) {
   ];
 
   return (
-    <Reveal as="section" id="experience" className="orbit">
-      <RevealItem className="sector-header">
-        <div>
-          <span className="sector-kicker">04 // Trajectory</span>
-          <h2 className="sector-title">Orbit Log</h2>
-        </div>
-        <Link to="/experience" className="sector-meta">
-          View full experience →
-        </Link>
-      </RevealItem>
-
-      <div className="orbit-timeline">
-        {entries.map((entry) => (
-          <RevealItem key={entry.id} className="orbit-item">
+    <div className="orbit-timeline">
+      {entries.map((entry) => (
+        <Reveal key={entry.id} className="orbit-entry">
+          <RevealItem className="orbit-item">
             <div>
               <div className="orbit-period">{entry.period}</div>
               <div className="orbit-place">{entry.place}</div>
@@ -71,8 +61,26 @@ export function ExperiencePreview({ roles }: { roles: Role[] }) {
               </ul>
             </div>
           </RevealItem>
-        ))}
-      </div>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function ExperiencePreview({ roles }: { roles: Role[] }) {
+  return (
+    <Reveal as="section" id="experience" className="orbit">
+      <RevealItem className="sector-header">
+        <div>
+          <span className="sector-kicker">04 // Trajectory</span>
+          <h2 className="sector-title">Orbit Log</h2>
+        </div>
+        <Link to="/experience" className="sector-meta">
+          View full experience →
+        </Link>
+      </RevealItem>
+
+      <OrbitTimeline roles={roles} />
     </Reveal>
   );
 }

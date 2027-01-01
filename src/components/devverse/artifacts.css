@@ -268,3 +268,8 @@ button.artifact-visual {
     animation-duration: 1ms;
   }
 }
+
+.artifact-fallback {
+  display: block;
+  aspect-ratio: 16 / 9;
+}

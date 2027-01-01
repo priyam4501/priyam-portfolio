@@ -1,14 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { BookOpen, ExternalLink, Github } from "lucide-react";
 
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import {
-  ProjectCard,
-  ProjectCover,
-  StackTags,
-} from "@/components/projects/project-card";
+import { ArtifactList } from "@/components/home/featured-projects";
 import { getProjectDetail } from "@/lib/content.functions";
+
+import "@/components/devverse/artifacts.css";
+import "@/components/devverse/inner.css";
+import "@/components/devverse/orbit.css";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ params }) => {
@@ -31,10 +30,7 @@ export const Route = createFileRoute("/projects/$slug")({
           { property: "og:type", content: "article" },
           { name: "twitter:card", content: "summary" },
         ]
-      : [
-          { title: "Project not found — Priyam Singh" },
-          { name: "robots", content: "noindex" },
-        ],
+      : [{ title: "Project not found — Priyam Singh" }, { name: "robots", content: "noindex" }],
   }),
   errorComponent: ({ error }) => (
     <div role="alert" className="p-10 text-muted-foreground">
@@ -44,16 +40,11 @@ export const Route = createFileRoute("/projects/$slug")({
   notFoundComponent: () => (
     <div className="dv-page min-h-screen text-foreground">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6 pb-24 pt-32">
-        <p className="label-mono">404</p>
-        <h1 className="mt-3 text-h2">Project not found</h1>
-        <p className="mt-3 text-muted-foreground">
-          This project doesn't exist or isn't published.
-        </p>
-        <Link
-          to="/projects"
-          className="mt-6 inline-block text-small text-accent underline-offset-4 hover:underline"
-        >
+      <main className="inner">
+        <span className="sector-kicker">404</span>
+        <h1 className="sector-title">Project not found</h1>
+        <p className="inner-lead">This project doesn't exist or isn't published.</p>
+        <Link to="/projects" className="sector-meta inner-back">
           ← All projects
         </Link>
       </main>
@@ -63,170 +54,97 @@ export const Route = createFileRoute("/projects/$slug")({
   component: ProjectDetailPage,
 });
 
-function MetaLink({
-  href,
-  icon: Icon,
-  label,
-}: {
-  href: string;
-  icon: typeof ExternalLink;
-  label: string;
-}) {
-  return (
-    <a
-      href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel="noreferrer"
-      className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-surface px-4 text-small font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
-    >
-      <Icon className="size-3.5" />
-      {label}
-    </a>
-  );
-}
-
-function NarrativeBlock({
-  heading,
-  body,
-}: {
-  heading: string;
-  body: string;
-}) {
-  if (!body) return null;
-  return (
-    <section>
-      <h3 className="flex items-baseline gap-3 text-h4">
-        <span className="label-mono text-[0.6rem] text-accent">
-          {heading.slice(0, 2).toUpperCase()}
-        </span>
-        {heading}
-      </h3>
-      <p className="mt-4 leading-[1.85] text-muted-foreground">{body}</p>
-    </section>
-  );
-}
+const NARRATIVE = [
+  ["problem", "The Problem"],
+  ["approach", "Approach"],
+  ["architecture", "Architecture"],
+  ["outcome", "Outcome"],
+] as const;
 
 function ProjectDetailPage() {
   const { project, related } = Route.useLoaderData();
-  const gallery =
-    project.galleryUrls.length > 0
-      ? project.galleryUrls
-      : ["dashboard", "api_view", "deploy_flow"];
+  const links = [
+    ["Live Demo", project.liveUrl],
+    ["GitHub", project.repoUrl],
+    ["Case Study", project.caseStudyUrl],
+  ].filter((link): link is [string, string] => Boolean(link[1]));
 
   return (
     <div className="dv-page min-h-screen text-foreground">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6 pb-24 pt-32">
-        {/* Hero */}
-        <nav className="label-mono text-[0.65rem]" aria-label="Breadcrumb">
-          <Link to="/projects" className="transition-colors hover:text-accent">
-            Projects
-          </Link>
-          <span className="mx-2 text-border">/</span>
-          <span className="text-foreground">{project.slug}</span>
-        </nav>
-        <div className="mt-6 grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <main className="inner">
+        <header className="sector-header">
           <div>
-            <h1 className="text-h1">{project.title}</h1>
-            <p className="mt-4 max-w-lg text-muted-foreground">
-              {project.impact}
-            </p>
-            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-              <div>
-                <dt className="label-mono text-[0.6rem]">Timeframe</dt>
-                <dd className="mt-1 text-small font-medium text-foreground">
-                  {project.timeframe || "—"}
-                </dd>
-              </div>
-              <div>
-                <dt className="label-mono text-[0.6rem]">Role</dt>
-                <dd className="mt-1 text-small font-medium text-foreground">
-                  {project.role || "—"}
-                </dd>
-              </div>
-              <div>
-                <dt className="label-mono text-[0.6rem]">Category</dt>
-                <dd className="mt-1 text-small font-medium text-foreground">
-                  {project.category}
-                </dd>
-              </div>
-            </dl>
+            <span className="sector-kicker">{project.category}</span>
+            <h1 className="sector-title">{project.title}</h1>
           </div>
-          {project.coverImageUrl ? (
-            <img
-              src={project.coverImageUrl}
-              alt={`${project.title} cover`}
-              loading="lazy"
-              className="aspect-[16/10] w-full rounded-xl border border-border object-cover"
-            />
-          ) : (
-            <ProjectCover
-              title={project.title}
-              className="aspect-[16/10] rounded-xl border border-border"
-            />
+          <Link to="/projects" className="sector-meta">
+            ← All projects
+          </Link>
+        </header>
+
+        {project.coverImageUrl && (
+          <img src={project.coverImageUrl} alt={`${project.title} cover`} className="inner-cover" />
+        )}
+        <p className="inner-lead">{project.impact}</p>
+
+        <div className="artifact-metrics">
+          <div>
+            <div className="metric-label">Role</div>
+            <div className="metric-value">{project.role || "—"}</div>
+          </div>
+          <div>
+            <div className="metric-label">Timeframe</div>
+            <div className="metric-value">{project.timeframe || "—"}</div>
+          </div>
+        </div>
+        <div className="stack-row">
+          {project.stack.map((item) => (
+            <span key={item} className="stack-tag">
+              {item}
+            </span>
+          ))}
+        </div>
+        <div className="artifact-actions">
+          {links.map(([label, href], index) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={index === 0 ? "btn-primary magnetic" : "btn-secondary"}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+
+        <div className="inner-block">
+          {NARRATIVE.map(([key, label]) =>
+            project.narrative[key] ? (
+              <section key={key} className="orbit-item">
+                <div className="orbit-period">{label}</div>
+                <p className="inner-lead whitespace-pre-line">{project.narrative[key]}</p>
+              </section>
+            ) : null,
           )}
         </div>
 
-        {/* Meta row */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-border py-5">
-          <StackTags tags={project.stack} />
-          <div className="flex flex-wrap gap-2">
-            {project.liveUrl && (
-              <MetaLink href={project.liveUrl} icon={ExternalLink} label="Live Demo" />
-            )}
-            {project.repoUrl && (
-              <MetaLink href={project.repoUrl} icon={Github} label="GitHub Repo" />
-            )}
-            {project.caseStudyUrl && (
-              <MetaLink href={project.caseStudyUrl} icon={BookOpen} label="Case Study" />
-            )}
-          </div>
-        </div>
-
-        {/* Narrative */}
-        <div className="mx-auto mt-16 max-w-2xl space-y-14">
-          <NarrativeBlock heading="Problem" body={project.narrative.problem} />
-          <NarrativeBlock heading="Approach" body={project.narrative.approach} />
-          <NarrativeBlock
-            heading="Architecture"
-            body={project.narrative.architecture}
-          />
-          <NarrativeBlock heading="Outcome" body={project.narrative.outcome} />
-        </div>
-
-        {/* Gallery */}
-        <section className="mt-20">
-          <h3 className="label-mono">Gallery</h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            {gallery.map((shot) =>
-              shot.startsWith("http") ? (
-                <img
-                  key={shot}
-                  src={shot}
-                  alt={`${project.title} screenshot`}
-                  loading="lazy"
-                  className="aspect-video w-full rounded-lg border border-border object-cover"
-                />
-              ) : (
-                <ProjectCover
-                  key={shot}
-                  title={`${project.slug}_${shot}`}
-                  className="aspect-video rounded-lg border border-border"
-                />
-              ),
-            )}
-          </div>
-        </section>
-
-        {/* Related */}
-        {related.length > 0 && (
-          <section className="mt-20 border-t border-border pt-12">
-            <h3 className="text-h4">Related Projects</h3>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              {related.map((p) => (
-                <ProjectCard key={p.slug} project={p} variant="compact" />
+        {project.galleryUrls.length > 0 && (
+          <section className="inner-block">
+            <h2 className="orbit-role">Gallery</h2>
+            <div className="inner-gallery">
+              {project.galleryUrls.map((url) => (
+                <img key={url} src={url} alt={`${project.title} screenshot`} loading="lazy" />
               ))}
             </div>
+          </section>
+        )}
+
+        {related.length > 0 && (
+          <section className="inner-block">
+            <h2 className="orbit-role">Related projects</h2>
+            <ArtifactList projects={related} numberFrom={null} />
           </section>
         )}
       </main>

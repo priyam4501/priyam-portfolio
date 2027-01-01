@@ -3,7 +3,7 @@ import { Github, Globe, Linkedin, Mail } from "lucide-react";
 
 import { ContactForm } from "@/components/contact/contact-form";
 import { Reveal, RevealItem } from "@/components/motion/reveal";
-import type { Profile, SocialLink } from "@/lib/content";
+import type { Profile, Resume, SocialLink } from "@/lib/content";
 
 // The phone number is not stored in Supabase. Set to "" to hide it.
 const PHONE = "+91-9140814863";
@@ -36,6 +36,70 @@ function CopyChip({ value }: { value: string }) {
   );
 }
 
+export function ContactChannels({
+  profile,
+  socials,
+  resume,
+}: {
+  profile: Profile | null;
+  socials: SocialLink[];
+  resume?: Resume | null;
+}) {
+  const mailLink = socials.find((social) => social.url.startsWith("mailto:"));
+  const email = profile?.email || mailLink?.url.replace("mailto:", "");
+  const links = socials.filter((social) => !social.url.startsWith("mailto:"));
+
+  return (
+    <div className="direct-channels">
+      {email && (
+        <div className="channel-row">
+          <span className="channel-label">Email</span>
+          <span className="channel-value">
+            <a href={`mailto:${email}`}>{email}</a>
+            <CopyChip value={email} />
+          </span>
+        </div>
+      )}
+      {PHONE && (
+        <div className="channel-row">
+          <span className="channel-label">Phone</span>
+          <span className="channel-value">
+            <a href={`tel:${PHONE.replaceAll("-", "")}`}>{PHONE}</a>
+            <CopyChip value={PHONE} />
+          </span>
+        </div>
+      )}
+      {links.map(({ platform, url }) => (
+        <div key={platform} className="channel-row">
+          <span className="channel-label">{platform}</span>
+          <span className="channel-value">
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              {url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗
+            </a>
+          </span>
+        </div>
+      ))}
+      {resume && (
+        <div className="channel-row">
+          <span className="channel-label">Resume</span>
+          <span className="channel-value">
+            {[resume.fileSizeLabel, resume.versionLabel].filter(Boolean).join(" · ")}
+            <a href={resume.fileUrl} download className="copy-chip">
+              Download
+            </a>
+          </span>
+        </div>
+      )}
+      {profile?.location && (
+        <div className="channel-row">
+          <span className="channel-label">Base</span>
+          <span className="channel-value">{profile.location}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ContactCta({
   profile,
   socials,
@@ -43,10 +107,6 @@ export function ContactCta({
   profile: Profile | null;
   socials: SocialLink[];
 }) {
-  const mailLink = socials.find((social) => social.url.startsWith("mailto:"));
-  const email = profile?.email || mailLink?.url.replace("mailto:", "");
-  const links = socials.filter((social) => !social.url.startsWith("mailto:"));
-
   return (
     <Reveal as="section" id="contact" className="transmit">
       <RevealItem className="sector-header">
@@ -69,42 +129,7 @@ export function ContactCta({
             frequency is open.
           </p>
 
-          <div className="direct-channels">
-            {email && (
-              <div className="channel-row">
-                <span className="channel-label">Email</span>
-                <span className="channel-value">
-                  <a href={`mailto:${email}`}>{email}</a>
-                  <CopyChip value={email} />
-                </span>
-              </div>
-            )}
-            {PHONE && (
-              <div className="channel-row">
-                <span className="channel-label">Phone</span>
-                <span className="channel-value">
-                  <a href={`tel:${PHONE.replaceAll("-", "")}`}>{PHONE}</a>
-                  <CopyChip value={PHONE} />
-                </span>
-              </div>
-            )}
-            {links.map(({ platform, url }) => (
-              <div key={platform} className="channel-row">
-                <span className="channel-label">{platform}</span>
-                <span className="channel-value">
-                  <a href={url} target="_blank" rel="noopener noreferrer">
-                    {url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗
-                  </a>
-                </span>
-              </div>
-            ))}
-            {profile?.location && (
-              <div className="channel-row">
-                <span className="channel-label">Base</span>
-                <span className="channel-value">{profile.location}</span>
-              </div>
-            )}
-          </div>
+          <ContactChannels profile={profile} socials={socials} />
         </RevealItem>
 
         <RevealItem>

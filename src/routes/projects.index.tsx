@@ -1,11 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
 
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { ProjectCard } from "@/components/projects/project-card";
-import { categoriesOf, stackTagsOf, type Project } from "@/lib/content";
+import { ArtifactList } from "@/components/home/featured-projects";
+import { categoriesOf, stackTagsOf } from "@/lib/content";
 import { getProjectsData } from "@/lib/content.functions";
+
+import "@/components/devverse/artifacts.css";
+import "@/components/devverse/inner.css";
+import "@/components/devverse/systems.css";
 
 export const Route = createFileRoute("/projects/")({
   loader: () => getProjectsData(),
@@ -38,110 +42,67 @@ export const Route = createFileRoute("/projects/")({
   component: ProjectsPage,
 });
 
-function FilterBar({ projects }: { projects: Project[] }) {
-  // Visual only — filtering is wired up later.
-  return (
-    <div className="mt-8 flex flex-col gap-4 border-y border-border py-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="label-mono mr-1">Category</span>
-        {["All", ...categoriesOf(projects)].map((c, i) => (
-          <button
-            key={c}
-            className={`h-8 rounded-md border px-3 text-[0.72rem] font-medium transition-colors ${
-              i === 0
-                ? "border-accent/60 bg-surface text-accent"
-                : "border-border text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="label-mono mr-1">Stack</span>
-        <select
-          aria-label="Filter by stack tag"
-          className="h-8 rounded-md border border-border bg-surface px-2 text-[0.72rem] text-muted-foreground"
-          defaultValue=""
-        >
-          <option value="">All technologies</option>
-          {stackTagsOf(projects).map((tag) => (
-            <option key={tag} value={tag}>
-              {tag}
-            </option>
-          ))}
-        </select>
-      </div>
-    </div>
-  );
-}
-
-function Pagination() {
-  // Visual only.
-  return (
-    <nav
-      aria-label="Pagination"
-      className="mt-10 flex items-center justify-center gap-2"
-    >
-      <button
-        disabled
-        className="inline-flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground opacity-40"
-        aria-label="Previous page"
-      >
-        <ChevronLeft className="size-4" />
-      </button>
-      {[1, 2, 3].map((page) => (
-        <button
-          key={page}
-          aria-current={page === 1 ? "page" : undefined}
-          className={`size-8 rounded-md border text-small font-medium transition-colors ${
-            page === 1
-              ? "border-accent/60 bg-surface text-accent"
-              : "border-border text-muted-foreground hover:text-foreground"
-          }`}
-        >
-          {page}
-        </button>
-      ))}
-      <button
-        className="inline-flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:text-foreground"
-        aria-label="Next page"
-      >
-        <ChevronRight className="size-4" />
-      </button>
-    </nav>
-  );
-}
-
 function ProjectsPage() {
   const { projects } = Route.useLoaderData();
+  const [category, setCategory] = useState<string | null>(null);
+  const [tag, setTag] = useState("");
+  const shown = projects.filter(
+    (p) => (!category || p.category === category) && (!tag || p.stack.includes(tag)),
+  );
 
   return (
     <div className="dv-page min-h-screen text-foreground">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6 pb-24 pt-32">
-        <p className="label-mono">Index / Work</p>
-        <h1 className="mt-3 text-h2">All Projects</h1>
-        <p className="mt-3 max-w-lg text-muted-foreground">
-          Full-stack applications, backend services, and developer tools —
-          each with a write-up covering the problem, the approach, and what
-          happened after launch.
-        </p>
-        <FilterBar projects={projects} />
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} variant="compact" />
+      <main className="inner">
+        <header className="sector-header">
+          <div>
+            <span className="sector-kicker">02 // Artifact Archive</span>
+            <h1 className="sector-title">All Projects</h1>
+          </div>
+          <p className="sector-meta">
+            Full-stack applications, backend services and developer tools.
+          </p>
+        </header>
+
+        <div className="systems-controls" role="group" aria-label="Filter projects">
+          {[null, ...categoriesOf(projects).filter(Boolean)].map((c) => (
+            <button
+              key={c ?? "all"}
+              type="button"
+              aria-pressed={category === c}
+              className={category === c ? "filter-btn is-active" : "filter-btn"}
+              onClick={() => setCategory(c)}
+            >
+              {c ?? "All"}
+            </button>
           ))}
-        </div>
-        <Pagination />
-        <p className="mt-10 text-center">
-          <Link
-            to="/"
-            className="text-small text-muted-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
+          <select
+            aria-label="Filter by technology"
+            className="inner-select"
+            value={tag}
+            onChange={(event) => setTag(event.target.value)}
           >
-            ← Back to home
-          </Link>
-        </p>
+            <option value="">All technologies</option>
+            {stackTagsOf(projects).map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <ArtifactList projects={shown} numberFrom={projects} />
+        {shown.length === 0 && (
+          <p className="inner-lead" role="status">
+            {projects.length === 0
+              ? "No projects published yet."
+              : "No projects match both filters. Choose All or All technologies."}
+          </p>
+        )}
+
+        <Link to="/" className="sector-meta inner-back">
+          ← Back to home
+        </Link>
       </main>
       <Footer />
     </div>

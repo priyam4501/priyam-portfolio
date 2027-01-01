@@ -16,7 +16,7 @@
   border-top: 1px solid var(--line-subtle);
 }
 
-.orbit-item:last-child {
+.orbit-entry:last-child .orbit-item {
   border-bottom: 1px solid var(--line-subtle);
 }
 

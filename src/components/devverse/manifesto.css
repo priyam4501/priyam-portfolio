@@ -1,41 +1,4 @@
 /* Manifesto and code tabs, copied from Dev-Verse styles/main.css. */
-.sector-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  padding-bottom: 1.75rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--line-subtle);
-  flex-wrap: wrap;
-}
-
-.sector-kicker {
-  font-family: var(--dv-font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-solar);
-  margin-bottom: 0.65rem;
-  display: block;
-}
-
-.sector-title {
-  font-family: var(--dv-font-display);
-  font-size: clamp(2.1rem, 4.8vw, 3.8rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-}
-
-.sector-meta {
-  font-family: var(--dv-font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-  max-width: 340px;
-  line-height: 1.5;
-}
-
 /* ==========================================================================
    SECTOR 01: MANIFESTO & ARCHITECTURE PHILOSOPHY
    ========================================================================== */

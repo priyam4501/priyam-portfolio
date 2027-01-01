@@ -173,28 +173,3 @@
   color: #141418;
   border-color: rgba(20, 20, 24, 0.18);
 }
-
-/* Also needed here: /contact does not load the hero styles. */
-/* Buttons */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.95rem 1.75rem;
-  background: var(--ink-primary);
-  color: var(--bg-void);
-  font-family: var(--dv-font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition:
-    transform 0.3s var(--ease-out-expo),
-    background-color 0.25s ease,
-    color 0.25s ease;
-}
-
-.btn-primary:hover {
-  background: var(--accent-solar);
-  color: var(--bg-void);
-}
