@@ -1,33 +1,78 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 
 import { Reveal, RevealItem } from "@/components/motion/reveal";
-import { Timeline } from "@/components/experience/timeline";
 import type { Role } from "@/lib/content";
 
+import "@/components/devverse/orbit.css";
+
+// Education is not stored in Supabase yet. Edit it here.
+const EDUCATION = [
+  {
+    id: "mca",
+    period: "2023 — 2025",
+    place: "Lucknow, India",
+    title: "Master of Computer Applications (MCA)",
+    org: "Dr. A.P.J. Abdul Kalam Technical University · CGPA: 8.29",
+    points: [
+      "Focused on distributed systems, database design, algorithms, and full-stack software engineering.",
+    ],
+  },
+  {
+    id: "bca",
+    period: "2020 — 2023",
+    place: "Varanasi, India",
+    title: "Bachelor of Computer Applications (BCA)",
+    org: "Mahatma Gandhi Kashi Vidyapith · 74.08%",
+    points: [
+      "Built foundational mastery in object-oriented programming, data structures, and web technologies.",
+    ],
+  },
+];
+
 export function ExperiencePreview({ roles }: { roles: Role[] }) {
+  const entries = [
+    ...roles.map((role) => ({
+      id: role.id,
+      period: `${role.startDate} — ${role.endDate ?? "Present"}`,
+      place: [role.company, role.location].filter(Boolean).join(" · "),
+      title: role.title,
+      org: role.stack.join(" · "),
+      points: role.highlights,
+    })),
+    ...EDUCATION,
+  ];
+
   return (
-    <Reveal as="section" id="experience" className="mx-auto max-w-5xl scroll-mt-16 px-6 py-24">
-      <RevealItem as="p" className="label-mono">
-        04 / Career
-      </RevealItem>
-      <RevealItem as="h2" className="mt-3 text-h2">
-        Experience
-      </RevealItem>
-
-      <RevealItem className="mt-12" distance={16}>
-        <Timeline roles={roles} />
-      </RevealItem>
-
-      <RevealItem>
-        <Link
-          to="/experience"
-          className="group inline-flex items-center gap-2 text-small font-medium text-accent transition-colors hover:text-foreground"
-        >
-          View Full Experience
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+    <Reveal as="section" id="experience" className="orbit">
+      <RevealItem className="sector-header">
+        <div>
+          <span className="sector-kicker">04 // Trajectory</span>
+          <h2 className="sector-title">Orbit Log</h2>
+        </div>
+        <Link to="/experience" className="sector-meta">
+          View full experience →
         </Link>
       </RevealItem>
+
+      <div className="orbit-timeline">
+        {entries.map((entry) => (
+          <RevealItem key={entry.id} className="orbit-item">
+            <div>
+              <div className="orbit-period">{entry.period}</div>
+              <div className="orbit-place">{entry.place}</div>
+            </div>
+            <div>
+              <h3 className="orbit-role">{entry.title}</h3>
+              <p className="orbit-org">{entry.org}</p>
+              <ul className="orbit-bullets">
+                {entry.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </RevealItem>
+        ))}
+      </div>
     </Reveal>
   );
 }
