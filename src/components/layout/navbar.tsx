@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { VerseToggle } from "@/components/devverse/verse-toggle";
+import { toggleWarp, useWarp } from "@/components/devverse/warp";
 import "@/components/devverse/layout.css";
 
 const SECTORS = [
@@ -17,6 +18,7 @@ export function Navbar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [scrolled, setScrolled] = useState("home");
   const [open, setOpen] = useState(false);
+  const warp = useWarp();
 
   useEffect(() => {
     const onScroll = () => {
@@ -66,6 +68,15 @@ export function Navbar() {
 
       <div className="hud-actions">
         <VerseToggle />
+        <button
+          type="button"
+          className={warp ? "hud-warp-btn is-active" : "hud-warp-btn"}
+          aria-pressed={warp}
+          title="Toggle Warp Velocity"
+          onClick={toggleWarp}
+        >
+          {warp ? "WARP: HYPER" : "WARP: STD"}
+        </button>
         <button
           type="button"
           className="hud-mobile-toggle"

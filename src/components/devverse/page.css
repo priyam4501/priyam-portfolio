@@ -23,7 +23,6 @@
   --font-sans: var(--dv-font-sans);
   --font-mono: var(--dv-font-mono);
 
-  background-color: var(--bg-void);
   color: var(--ink-primary);
   font-family: var(--dv-font-sans);
   color-scheme: dark;

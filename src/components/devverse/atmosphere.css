@@ -1,0 +1,41 @@
+/* Negative z-index keeps these behind page content. */
+#devverse-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.ambient-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 40%,
+    transparent 35%,
+    rgba(9, 9, 11, 0.55) 85%,
+    rgba(9, 9, 11, 0.92) 100%
+  );
+}
+
+/* Hide space background animation in Dark & Light modes */
+[data-verse="dark"] #devverse-canvas,
+[data-verse="dark"] .film-grain,
+[data-verse="dark"] .ambient-vignette,
+[data-verse="light"] #devverse-canvas,
+[data-verse="light"] .film-grain,
+[data-verse="light"] .ambient-vignette {
+  display: none;
+}

@@ -4,7 +4,6 @@ import { ArrowRight, ChevronDown, Download } from "lucide-react";
 import { EASE, transition } from "@/lib/motion";
 import { usePress } from "@/components/motion/reveal";
 import type { Profile, Resume } from "@/lib/content";
-import { HeroVisual } from "./hero-visual";
 
 /** Word-by-word reveal, initial page load only (~700ms total). */
 function HeadlineWords({ text, reduced }: { text: string; reduced: boolean }) {
@@ -105,7 +104,8 @@ export function Hero({ profile, resume }: { profile: Profile | null; resume: Res
           transition={{ ...transition, delay: reduced ? 0 : 0.3 }}
           className="relative"
         >
-          <HeroVisual />
+          {/* Space for the astrolabe drawn on the background canvas. */}
+          <div className="hidden aspect-square lg:block" aria-hidden="true" />
           {profile?.avatarUrl && (
             <motion.div
               {...fade(0.75)}
