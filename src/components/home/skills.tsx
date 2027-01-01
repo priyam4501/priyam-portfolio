@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Braces,
   Cloud,
@@ -15,9 +14,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { Reveal, RevealItem, usePress } from "@/components/motion/reveal";
-import { EASE, fadeUp, staggerContainer } from "@/lib/motion";
-import { groupSkills, type Skill } from "@/lib/content";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
+import type { Skill } from "@/lib/content";
+
+import "@/components/devverse/systems.css";
 
 const ICONS: Record<string, LucideIcon> = {
   coffee: Coffee,
@@ -35,87 +35,63 @@ const ICONS: Record<string, LucideIcon> = {
 
 function ProficiencyDots({ level }: { level: number }) {
   return (
-    <span
-      className="flex items-center gap-1"
-      aria-label={`Proficiency ${level} of 5`}
-    >
+    <span className="flex items-center gap-1" aria-label={`Proficiency ${level} of 5`}>
       {Array.from({ length: 5 }, (_, i) => (
-        <span
-          key={i}
-          className={`size-1 rounded-full ${i < level ? "bg-accent" : "bg-border"}`}
-        />
+        <span key={i} className={`size-1 rounded-full ${i < level ? "bg-accent" : "bg-border"}`} />
       ))}
     </span>
   );
 }
 
 export function Skills({ skills }: { skills: Skill[] }) {
-  const { categories, byCategory } = groupSkills(skills);
   const [active, setActive] = useState<string | null>(null);
-  const current = active && byCategory[active] ? active : categories[0];
-  const reduced = useReducedMotion() ?? false;
-  const press = usePress();
+  const categories = [...new Set(skills.map((skill) => skill.category))];
+  const current = active && categories.includes(active) ? active : null;
 
-  if (categories.length === 0) return null;
+  if (skills.length === 0) return null;
 
   return (
-    <Reveal as="section" id="skills" className="mx-auto max-w-5xl scroll-mt-16 px-6 py-24">
-      <RevealItem as="p" className="label-mono">02 / Skills</RevealItem>
-      <RevealItem as="h2" className="mt-3 text-h2">Skills</RevealItem>
+    <Reveal as="section" id="skills" className="systems">
+      <RevealItem className="sector-header">
+        <div>
+          <span className="sector-kicker">03 // Technical Matrix</span>
+          <h2 className="sector-title">Capabilities Constellation</h2>
+        </div>
+        <p className="sector-meta">
+          Filter by engineering domain to inspect the production toolkit.
+        </p>
+      </RevealItem>
 
-      <RevealItem
-        role="tablist"
-        aria-label="Skill categories"
-        className="mt-8 flex flex-wrap gap-2"
-      >
-        {categories.map((category) => (
-          <motion.button
-            {...press}
-            key={category}
-            role="tab"
-            aria-selected={current === category}
+      <RevealItem className="systems-controls" role="group" aria-label="Filter skills by domain">
+        {[null, ...categories].map((category) => (
+          <button
+            key={category ?? "all"}
+            type="button"
+            aria-pressed={current === category}
+            className={current === category ? "filter-btn is-active" : "filter-btn"}
             onClick={() => setActive(category)}
-            className={`h-9 rounded-md border px-4 text-small font-medium transition-colors ${
-              current === category
-                ? "border-accent/60 bg-surface text-accent"
-                : "border-border bg-transparent text-muted-foreground hover:text-foreground"
-            }`}
           >
-            {category}
-          </motion.button>
+            {category ?? "All Systems"}
+          </button>
         ))}
       </RevealItem>
 
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.ul
-          key={current}
-          role="tabpanel"
-          className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
-          variants={staggerContainer(0.04)}
-          initial="hidden"
-          animate="show"
-          exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE } }}
-        >
-          {(byCategory[current!] ?? []).map((skill) => {
+      <RevealItem className="systems-matrix">
+        {skills.map((skill) => {
           const Icon = ICONS[skill.iconKey ?? ""] ?? Layers;
+          const dimmed = current !== null && skill.category !== current;
           return (
-            <motion.li
-              key={skill.name}
-              variants={fadeUp(10, reduced)}
-              className="flex items-center justify-between gap-3 rounded-lg border border-border bg-surface/60 px-4 py-3"
-            >
-              <span className="flex items-center gap-2.5">
-                <Icon className="size-4 text-accent" strokeWidth={1.75} />
-                <span className="text-small font-medium text-foreground">
-                  {skill.name}
-                </span>
-              </span>
+            <div key={skill.name} className={dimmed ? "system-cell is-dimmed" : "system-cell"}>
+              <div className="system-cell-top">
+                <span className="system-domain">{skill.category}</span>
+                <Icon className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
+              </div>
+              <h3 className="system-name">{skill.name}</h3>
               <ProficiencyDots level={skill.level} />
-            </motion.li>
+            </div>
           );
         })}
-        </motion.ul>
-      </AnimatePresence>
+      </RevealItem>
     </Reveal>
   );
 }
