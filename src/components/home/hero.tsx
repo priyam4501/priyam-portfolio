@@ -1,143 +1,115 @@
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, ChevronDown, Download } from "lucide-react";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
+import type { Profile, Resume, Role, Skill } from "@/lib/content";
 
-import { EASE, transition } from "@/lib/motion";
-import { usePress } from "@/components/motion/reveal";
-import type { Profile, Resume } from "@/lib/content";
-import { HeroVisual } from "./hero-visual";
+import "@/components/devverse/hero.css";
 
-/** Word-by-word reveal, initial page load only (~700ms total). */
-function HeadlineWords({ text, reduced }: { text: string; reduced: boolean }) {
-  const words = text.split(" ");
-  return (
-    <span className="inline-block">
-      {words.map((word, index) => (
-        <motion.span
-          key={`${word}-${index}`}
-          className="inline-block whitespace-pre"
-          initial={{ opacity: 0, y: reduced ? 0 : 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.5,
-            ease: EASE,
-            delay: reduced ? 0 : index * (0.35 / Math.max(words.length, 1)),
-          }}
-        >
-          {word}
-          {index < words.length - 1 ? " " : ""}
-        </motion.span>
-      ))}
-    </span>
-  );
-}
+// Not stored in Supabase yet. Edit these two here.
+const ARCHITECTURE = "REST · JWT · HLD/LLD · SQL";
+const CREDENTIALS = "MCA (8.29 CGPA) · AKTU";
 
-export function Hero({ profile, resume }: { profile: Profile | null; resume: Resume | null }) {
-  const reduced = useReducedMotion() ?? false;
-  const press = usePress();
-  const fade = (delay: number) => ({
-    initial: { opacity: 0, y: reduced ? 0 : 10 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.5, ease: EASE, delay: reduced ? 0 : delay },
-  });
+export function Hero({
+  profile,
+  resume,
+  roles,
+  skills,
+}: {
+  profile: Profile | null;
+  resume: Resume | null;
+  roles: Role[];
+  skills: Skill[];
+}) {
+  const name = profile?.fullName || "Portfolio";
+  const role = roles.find((item) => !item.endDate) ?? roles[0];
+  const telemetry = [
+    ["Current Role", role ? `${role.title} @ ${role.company}` : profile?.title],
+    [
+      "Core Stack",
+      skills
+        .slice(0, 4)
+        .map((skill) => skill.name)
+        .join(" · "),
+    ],
+    ["Architecture", ARCHITECTURE],
+    ["Credentials", CREDENTIALS],
+    ["Coordinates", profile?.location],
+  ].filter(([, value]) => value);
 
   return (
-    <section
-      id="home"
-      className="relative mx-auto flex min-h-screen max-w-5xl scroll-mt-16 flex-col justify-center px-6 pb-20 pt-24"
-    >
-      <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+    <section id="home" className="hero">
+      <div className="hero-grid">
         <div>
-          <motion.p
-            {...fade(0)}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 label-mono"
-          >
-            <span className="size-1.5 rounded-full bg-accent" />
-            {profile?.title ?? "Java Full-Stack Developer"}
-          </motion.p>
-          <h1 className="mt-6 text-h1">
-            <HeadlineWords text={profile?.fullName ?? "Portfolio"} reduced={reduced} />
-            {profile?.tagline && (
-              <motion.span
-                {...fade(0.45)}
-                className="mt-3 block text-h3 font-medium text-muted-foreground"
-              >
-                {profile.tagline}
-              </motion.span>
-            )}
+          <div className="hero-coord-line">
+            <span className="accent-bar" />
+            <span>{[profile?.title, profile?.location].filter(Boolean).join(" // ")}</span>
+          </div>
+
+          <h1 className="hero-headline">
+            <span className="sr-only">{name}: </span>
+            <span className="line-mask">
+              <span className="line-mask-inner">SYSTEMS THAT</span>
+            </span>
+            <span className="line-mask">
+              <span className="line-mask-inner">
+                <span className="accent-word">SCALE.</span> INTERFACES
+              </span>
+            </span>
+            <span className="line-mask">
+              <span className="line-mask-inner">THAT BREATHE.</span>
+            </span>
           </h1>
-          {profile?.bio && (
-            <motion.p {...fade(0.55)} className="mt-6 max-w-md text-muted-foreground">
-              {profile.bio.split(". ").slice(0, 2).join(". ")}
-            </motion.p>
-          )}
-          <motion.div {...fade(0.65)} className="mt-8 flex flex-wrap items-center gap-4">
-            <motion.a
-              {...press}
-              href="#projects"
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-small font-medium text-primary-foreground transition-colors hover:bg-primary/85"
-            >
-              View Projects
-              <ArrowRight className="size-4" />
-            </motion.a>
+
+          <p className="hero-lead">
+            Welcome to the <strong>Dev-Verse of {name}</strong>. {profile?.tagline}{" "}
+            {profile?.bio?.split(". ").slice(0, 2).join(". ")}
+          </p>
+
+          <div className="hero-cta-row">
+            <a href="#projects" className="btn-primary magnetic">
+              <span>Enter the Archive</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#contact" className="btn-secondary magnetic">
+              Initiate Transmission
+            </a>
             {resume && (
-              <motion.a
-                {...press}
-                href={resume.fileUrl}
-                download
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-surface px-5 text-small font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
-              >
-                <Download className="size-4" />
+              <a href={resume.fileUrl} download className="btn-secondary magnetic">
                 Download Resume
-              </motion.a>
+              </a>
             )}
-            <motion.a
-              {...press}
-              href="#contact"
-              className="text-small font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
-            >
-              Contact
-            </motion.a>
-          </motion.div>
+          </div>
         </div>
-        <motion.div
-          initial={{ opacity: 0, y: reduced ? 0 : 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...transition, delay: reduced ? 0 : 0.3 }}
-          className="relative"
-        >
-          <HeroVisual />
-          {profile?.avatarUrl && (
-            <motion.div
-              {...fade(0.75)}
-              className="absolute -bottom-8 -left-8 flex items-center gap-4 rounded-full border-2 border-accent/50 bg-surface py-2.5 pl-2.5 pr-7 shadow-2xl backdrop-blur-md"
-            >
-              <img
-                src={profile.avatarUrl}
-                alt={profile.fullName ?? "Profile photo"}
-                width={112}
-                height={112}
-                className="size-28 rounded-full border-[3px] border-accent object-cover object-top"
-                loading="eager"
-              />
-              <div>
-                <p className="text-h4 font-semibold text-foreground">
-                  {profile.fullName ?? "Hi, I'm here"}
-                </p>
-                {profile.title && <p className="label-mono mt-1 text-[0.7rem]">{profile.title}</p>}
+
+        <Reveal className="hero-side">
+          <RevealItem>
+            {profile?.avatarUrl && (
+              <div className="hero-badge">
+                <img src={profile.avatarUrl} alt={name} width={112} height={112} />
+                <span>{name}</span>
               </div>
-            </motion.div>
-          )}
-        </motion.div>
+            )}
+          </RevealItem>
+          <RevealItem className="hero-telemetry" aria-label="Engineer telemetry">
+            <div className="telemetry-header">
+              <span>SYS.TELEMETRY // {name.split(" ")[0]}</span>
+              <span className="telemetry-live">● ACTIVE ORBIT</span>
+            </div>
+            {telemetry.map(([key, value]) => (
+              <div key={key} className="telemetry-row">
+                <span className="telemetry-key">{key}</span>
+                <span className="telemetry-val">{value}</span>
+              </div>
+            ))}
+          </RevealItem>
+        </Reveal>
       </div>
 
-      {/* Scroll cue */}
-      <motion.div
-        {...fade(0.8)}
-        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2"
-      >
-        <span className="label-mono text-[0.6rem]">scroll</span>
-        <ChevronDown className="size-4 text-muted-foreground" />
-      </motion.div>
+      <div className="hero-footer">
+        <div className="scroll-cue">
+          <span className="scroll-cue-line" />
+          <span>Scroll to traverse sectors</span>
+        </div>
+        <span>Press ⌘K / Ctrl+K for Command Jump</span>
+      </div>
     </section>
   );
 }

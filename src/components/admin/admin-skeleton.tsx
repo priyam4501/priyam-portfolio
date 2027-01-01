@@ -4,7 +4,7 @@
 export function AdminSkeleton() {
   return (
     <div
-      className="flex min-h-screen items-center justify-center bg-background"
+      className="dv-page dv-admin flex min-h-screen items-center justify-center bg-background"
       role="status"
       aria-label="Checking access"
     >

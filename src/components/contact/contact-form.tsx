@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Send } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
+
+import "@/components/devverse/transmit.css";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -32,74 +33,60 @@ export function ContactForm() {
     setStatus("success");
   };
 
-  const inputCls =
-    "w-full rounded-md border border-border bg-surface px-3 py-2.5 text-small text-foreground placeholder:text-muted-foreground/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/40";
-
   return (
-    <form onSubmit={onSubmit} className="rounded-xl border border-border bg-card p-6">
-      <h3 className="text-h5">Send a message</h3>
-      <p className="mt-1 text-small text-muted-foreground">
-        I usually reply within one business day.
-      </p>
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="contact-name" className="label-mono mb-2 block normal-case">
-            Name
-          </label>
-          <input id="contact-name" name="name" required placeholder="Jane Doe" className={inputCls} />
-        </div>
-        <div>
-          <label htmlFor="contact-email" className="label-mono mb-2 block normal-case">
-            Email
-          </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            placeholder="jane@company.com"
-            className={inputCls}
-          />
-        </div>
+    <form onSubmit={onSubmit} className="transmit-form">
+      <div className="field-group">
+        <label htmlFor="contact-name" className="field-label">
+          {"01 // Your Name"}
+        </label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          required
+          placeholder="e.g. Aarav Mehta"
+          className="field-input"
+        />
       </div>
-
-      <div className="mt-4">
-        <label htmlFor="contact-message" className="label-mono mb-2 block normal-case">
-          Message
+      <div className="field-group">
+        <label htmlFor="contact-email" className="field-label">
+          {"02 // Return Frequency (Email)"}
+        </label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          required
+          placeholder="you@company.com"
+          className="field-input"
+        />
+      </div>
+      <div className="field-group">
+        <label htmlFor="contact-message" className="field-label">
+          {"03 // Transmission Payload"}
         </label>
         <textarea
           id="contact-message"
           name="message"
           required
-          rows={6}
-          placeholder="Tell me about the role or project…"
-          className={`${inputCls} resize-y`}
+          placeholder="Tell me about the system, role, or problem we're solving..."
+          className="field-textarea"
         />
       </div>
-
-      <div className="mt-6 flex items-center gap-4">
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-small font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
-        >
-          <Send className="size-4" />
-          {status === "submitting" ? "Sending…" : "Send Message"}
-        </button>
-
-        {status === "success" && (
-          <p role="status" className="text-small text-accent">
-            Message sent — thanks! I'll get back to you soon.
-          </p>
-        )}
-        {status === "error" && (
-          <p role="alert" className="text-small text-destructive">
-            {errorMessage ?? "Something went wrong."} Please try again or email me
-            directly.
-          </p>
-        )}
-      </div>
+      <button type="submit" className="btn-primary magnetic" disabled={status === "submitting"}>
+        <span>{status === "submitting" ? "Sending…" : "Dispatch Signal"}</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      {status === "success" && (
+        <p role="status" className="form-status is-success">
+          Message sent. Thanks, I'll get back to you soon.
+        </p>
+      )}
+      {status === "error" && (
+        <p role="alert" className="form-status is-error">
+          {errorMessage ?? "Something went wrong."} Please try again or email me directly.
+        </p>
+      )}
     </form>
   );
 }

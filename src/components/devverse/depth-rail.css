@@ -1,0 +1,63 @@
+/* Right-Edge Orbital Depth Rail */
+.depth-rail {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+}
+
+.depth-pip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.depth-pip-label {
+  font-family: var(--dv-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  background: rgba(9, 9, 11, 0.9);
+  padding: 0.15rem 0.45rem;
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.depth-pip:hover .depth-pip-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.depth-pip.is-active .depth-pip-label {
+  color: var(--accent-solar);
+}
+
+.depth-pip-bar {
+  width: 12px;
+  height: 1px;
+  background: var(--line-medium);
+  transition:
+    width 0.3s var(--ease-out-expo),
+    background-color 0.3s ease;
+}
+
+.depth-pip.is-active .depth-pip-bar {
+  width: 24px;
+  background: var(--accent-solar);
+}
+
+@media (max-width: 1460px) {
+  .depth-rail {
+    display: none;
+  }
+}

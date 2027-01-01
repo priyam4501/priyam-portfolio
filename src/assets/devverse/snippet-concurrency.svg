@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img" aria-label="RateLimitInterceptor.java code snippet">
+  <rect width="760" height="230" fill="#0d0d11"/>
+  <g font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <text x="20" y="34" fill="#676661">// Thread-safe quota validation before downstream execution</text>
+    <text x="20" y="60"><tspan fill="#ff4d1c">public boolean</tspan><tspan fill="#f4f2ed"> </tspan><tspan fill="#d4a853">preHandle</tspan><tspan fill="#f4f2ed">(HttpServletRequest req, HttpServletResponse res) {</tspan></text>
+    <text x="42" y="86"><tspan fill="#f4f2ed">QuotaBucket bucket = store.</tspan><tspan fill="#d4a853">computeIfAbsent</tspan><tspan fill="#f4f2ed">(clientId, QuotaBucket::</tspan><tspan fill="#ff4d1c">new</tspan><tspan fill="#f4f2ed">);</tspan></text>
+    <text x="42" y="112"><tspan fill="#f4f2ed">QuotaSnapshot snap = bucket.</tspan><tspan fill="#d4a853">tryConsume</tspan><tspan fill="#f4f2ed">();</tspan></text>
+    <text x="42" y="156"><tspan fill="#f4f2ed">res.</tspan><tspan fill="#d4a853">setHeader</tspan><tspan fill="#f4f2ed">(</tspan><tspan fill="#3ecf8e">"X-RateLimit-Remaining"</tspan><tspan fill="#f4f2ed">, snap.remaining());</tspan></text>
+    <text x="42" y="182"><tspan fill="#f4f2ed">res.</tspan><tspan fill="#d4a853">setHeader</tspan><tspan fill="#f4f2ed">(</tspan><tspan fill="#3ecf8e">"X-RateLimit-Reset"</tspan><tspan fill="#f4f2ed">, snap.resetEpoch());</tspan></text>
+    <text x="42" y="208"><tspan fill="#ff4d1c">return</tspan><tspan fill="#f4f2ed"> snap.allowed();</tspan></text>
+    <text x="20" y="226" fill="#f4f2ed">}</text>
+  </g>
+</svg>

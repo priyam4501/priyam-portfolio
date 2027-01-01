@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { VerseToggle } from "@/components/devverse/verse-toggle";
 import { supabase } from "@/integrations/supabase/client";
 import { checkAdminSession } from "@/lib/admin.functions";
 
@@ -59,9 +60,12 @@ function AdminLogin() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
+    <main className="dv-page dv-admin flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
       <div className="w-full max-w-sm rounded-xl border border-border bg-surface/60 p-8 backdrop-blur">
-        <p className="label-mono text-accent">Restricted</p>
+        <div className="flex items-center justify-between">
+          <p className="label-mono text-accent">Restricted</p>
+          <VerseToggle />
+        </div>
         <h1 className="mt-2 font-display text-2xl font-semibold">Admin sign in</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Single-admin area. Access is limited to allowlisted accounts.
@@ -98,7 +102,7 @@ function AdminLogin() {
           </div>
 
           {error ? (
-            <p role="alert" className="text-sm text-red-400">
+            <p role="alert" className="text-sm text-destructive">
               {error}
             </p>
           ) : null}

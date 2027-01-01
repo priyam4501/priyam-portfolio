@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { Timeline } from "@/components/experience/timeline";
+import { OrbitTimeline } from "@/components/home/experience-preview";
 import { getExperienceData } from "@/lib/content.functions";
+
+import "@/components/devverse/inner.css";
 
 export const Route = createFileRoute("/experience")({
   loader: () => getExperienceData(),
@@ -40,19 +42,20 @@ function ExperiencePage() {
   const { roles } = Route.useLoaderData();
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="dv-page min-h-screen text-foreground">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6 pb-24 pt-32">
-        <p className="label-mono">Career</p>
-        <h1 className="mt-3 text-h2">Experience</h1>
-        <p className="mt-4 max-w-2xl text-small leading-relaxed text-muted-foreground">
-          Five years building backend systems and full-stack products — from
-          high-throughput event pipelines to customer-facing React apps.
+      <main className="inner">
+        <header className="sector-header">
+          <div>
+            <span className="sector-kicker">04 // Trajectory</span>
+            <h1 className="sector-title">Experience</h1>
+          </div>
+        </header>
+        <p className="inner-lead">
+          Five years building backend systems and full-stack products — from high-throughput event
+          pipelines to customer-facing React apps.
         </p>
-
-        <div className="mt-14">
-          <Timeline roles={roles} />
-        </div>
+        <OrbitTimeline roles={roles} />
       </main>
       <Footer />
     </div>

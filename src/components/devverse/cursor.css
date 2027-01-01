@@ -1,0 +1,66 @@
+/* Custom Magnetic Reticle Cursor (Desktop fine pointer only) */
+.cursor-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(244, 242, 237, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.25s var(--ease-out-expo),
+    height 0.25s var(--ease-out-expo),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    opacity 0.25s ease;
+  opacity: 0;
+  mix-blend-mode: difference;
+}
+
+.cursor-reticle.is-visible {
+  opacity: 1;
+}
+
+.cursor-reticle.is-hovering {
+  width: 54px;
+  height: 54px;
+  border-color: var(--accent-solar);
+  background-color: rgba(255, 77, 28, 0.08);
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--accent-solar);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.cursor-dot.is-visible {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-reticle,
+  .cursor-dot {
+    display: none;
+  }
+}
+
+/* `translate` does not clash with the press animation's `transform`. */
+.magnetic {
+  transition:
+    translate 0.25s var(--ease-out-expo),
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}

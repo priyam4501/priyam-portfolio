@@ -1,0 +1,21 @@
+/* Admin: Dev-Verse square corners, mono labels and error color. */
+body:has(.dv-admin) {
+  --radius: 0px;
+  --destructive: #f87171;
+}
+
+[data-verse="light"] body:has(.dv-admin) {
+  --destructive: #b91c1c;
+}
+
+.dv-admin .admin-nav-link {
+  border-left: 2px solid transparent;
+  font-family: var(--dv-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dv-admin .admin-nav-link[data-status="active"] {
+  border-left-color: var(--accent-solar);
+}

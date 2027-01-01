@@ -1,0 +1,59 @@
+/* Feed Dev-Verse tokens into the existing theme variables. Admin also sets them
+   on <body>, because its dialogs, menus and toasts render outside the page. */
+.dv-page,
+body:has(.dv-admin) {
+  --background: var(--bg-void);
+  --foreground: var(--ink-primary);
+  --surface: var(--bg-surface);
+  --surface-foreground: var(--ink-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--ink-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--ink-primary);
+  --primary: var(--accent-solar);
+  --primary-foreground: var(--bg-void);
+  --secondary: var(--bg-elevated);
+  --secondary-foreground: var(--ink-primary);
+  --muted: var(--bg-elevated);
+  --muted-foreground: var(--ink-secondary);
+  --accent: var(--accent-solar);
+  --accent-foreground: var(--bg-void);
+  --border: var(--line-subtle);
+  --input: var(--line-medium);
+  --ring: var(--accent-solar);
+  /* Global heading, border and selection rules read these, which are otherwise
+     resolved once on :root and ignore the mode. */
+  --color-foreground: var(--ink-primary);
+  --color-background: var(--bg-void);
+  --color-border: var(--line-subtle);
+  --color-accent: var(--accent-solar);
+  --color-accent-foreground: var(--bg-void);
+  --font-display: var(--dv-font-display);
+  --font-sans: var(--dv-font-sans);
+  --font-mono: var(--dv-font-mono);
+
+  color: var(--ink-primary);
+  font-family: var(--dv-font-sans);
+  color-scheme: dark;
+}
+
+[data-verse="light"] .dv-page,
+[data-verse="light"] body:has(.dv-admin) {
+  color-scheme: light;
+}
+
+body:has(.dv-page) {
+  background-color: var(--bg-void);
+}
+
+.dv-page ::selection,
+body:has(.dv-admin) ::selection {
+  background: var(--accent-solar);
+  color: var(--bg-void);
+}
+
+.dv-page :focus-visible,
+body:has(.dv-admin) :focus-visible {
+  outline: 2px solid var(--accent-solar);
+  outline-offset: 3px;
+}

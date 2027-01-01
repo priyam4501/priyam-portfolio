@@ -1,0 +1,33 @@
+.verse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  line-height: 1.6;
+  cursor: pointer;
+  font-family: var(--dv-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid var(--line-medium);
+  color: var(--ink-secondary);
+  background: transparent;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.verse-btn:hover {
+  border-color: var(--accent-solar);
+  color: var(--accent-solar);
+}
+
+@media (max-width: 600px) {
+  .verse-label {
+    display: none;
+  }
+  .verse-btn {
+    padding: 0.42rem 0.5rem;
+  }
+}

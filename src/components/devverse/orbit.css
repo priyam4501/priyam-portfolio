@@ -1,0 +1,87 @@
+/* Experience timeline, copied from Dev-Verse styles/main.css. */
+/* ==========================================================================
+   SECTOR 04: ORBIT LOG (EXPERIENCE & EDUCATION)
+   ========================================================================== */
+
+.orbit-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.orbit-item {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.orbit-entry:last-child .orbit-item {
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.orbit-period {
+  font-family: var(--dv-font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-amber);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.orbit-place {
+  font-family: var(--dv-font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.orbit-role {
+  font-family: var(--dv-font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.orbit-org {
+  font-family: var(--dv-font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1rem;
+}
+
+.orbit-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.orbit-bullets li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+.orbit-bullets li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent-solar);
+  font-family: var(--dv-font-mono);
+}
+
+@media (max-width: 768px) {
+  .orbit-item {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
+
+.orbit {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+  scroll-margin-top: var(--nav-height);
+}

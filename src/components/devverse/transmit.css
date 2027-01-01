@@ -1,0 +1,175 @@
+/* Contact section and form, copied from Dev-Verse styles/main.css. */
+/* ==========================================================================
+   SECTOR 05: TRANSMIT / CONTACT
+   ========================================================================== */
+
+.transmit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.transmit-grid > * {
+  min-width: 0;
+}
+
+.transmit-headline {
+  font-family: var(--dv-font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+}
+
+.transmit-sub {
+  color: var(--ink-secondary);
+  margin-bottom: 2rem;
+  max-width: 460px;
+}
+
+.direct-channels {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.channel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line-subtle);
+  gap: 1rem;
+}
+
+.channel-label {
+  font-family: var(--dv-font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.channel-value {
+  font-family: var(--dv-font-mono);
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.copy-chip {
+  font-family: var(--dv-font-mono);
+  font-size: 0.65rem;
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--line-medium);
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.copy-chip:hover {
+  border-color: var(--accent-solar);
+  color: var(--accent-solar);
+}
+
+/* Transmission Form */
+.transmit-form {
+  border: 1px solid var(--line-subtle);
+  background: rgba(17, 17, 20, 0.65);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field-label {
+  font-family: var(--dv-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  background: rgba(9, 9, 11, 0.75);
+  border: 1px solid var(--line-subtle);
+  padding: 0.85rem 1rem;
+  color: var(--ink-primary);
+  font-family: var(--dv-font-sans);
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease;
+}
+
+.field-input:focus,
+.field-textarea:focus {
+  outline: none;
+  border-color: var(--accent-solar);
+}
+
+.field-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-status {
+  font-family: var(--dv-font-mono);
+  font-size: 0.78rem;
+  min-height: 1.25rem;
+}
+
+.form-status.is-success {
+  color: var(--accent-emerald);
+}
+.form-status.is-error {
+  color: var(--accent-solar);
+}
+
+@media (max-width: 900px) {
+  .transmit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .channel-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  .channel-value {
+    flex-wrap: wrap;
+    word-break: break-all;
+    font-size: 0.8rem;
+  }
+}
+
+.transmit {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+  scroll-margin-top: var(--nav-height);
+}
+
+[data-verse="light"] .transmit-form {
+  background: #ffffff;
+  box-shadow: 0 2px 14px rgba(20, 20, 24, 0.05);
+}
+
+[data-verse="light"] .field-input,
+[data-verse="light"] .field-textarea {
+  background: #f7f7f4;
+  color: #141418;
+  border-color: rgba(20, 20, 24, 0.18);
+}

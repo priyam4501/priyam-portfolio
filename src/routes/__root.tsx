@@ -11,6 +11,10 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
+import { Airlock } from "@/components/devverse/airlock";
+import { Atmosphere } from "@/components/devverse/atmosphere";
+import { Cursor } from "@/components/devverse/cursor";
+import { VERSE_INIT_SCRIPT } from "@/components/devverse/verse";
 import { EASE } from "@/lib/motion";
 
 import { Toaster } from "@/components/ui/sonner";
@@ -101,6 +105,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap",
+      },
+      {
+        rel: "stylesheet",
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
@@ -114,8 +122,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: VERSE_INIT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -145,6 +154,13 @@ function RootComponent() {
           <Outlet />
         </motion.div>
       </AnimatePresence>
+      {!pathname.startsWith("/admin") && (
+        <>
+          <Atmosphere showCore={pathname === "/"} />
+          <Airlock />
+          <Cursor />
+        </>
+      )}
       <Toaster position="bottom-right" />
     </QueryClientProvider>
   );

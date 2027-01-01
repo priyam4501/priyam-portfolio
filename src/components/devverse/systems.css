@@ -1,0 +1,98 @@
+/* Skills filter, copied from Dev-Verse styles/main.css. */
+/* ==========================================================================
+   SECTOR 03: SYSTEMS & STACK CONSTELLATION
+   ========================================================================== */
+
+.systems-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--line-subtle);
+  font-family: var(--dv-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--ink-primary);
+}
+
+.filter-btn.is-active {
+  background: var(--ink-primary);
+  color: var(--bg-void);
+  border-color: var(--ink-primary);
+}
+
+.systems-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  border-top: 1px solid var(--line-subtle);
+  border-left: 1px solid var(--line-subtle);
+}
+
+.system-cell {
+  padding: 1.5rem;
+  border-right: 1px solid var(--line-subtle);
+  border-bottom: 1px solid var(--line-subtle);
+  background: rgba(17, 17, 20, 0.35);
+  transition:
+    background 0.3s ease,
+    opacity 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.system-cell:hover {
+  background: rgba(244, 242, 237, 0.04);
+}
+
+.system-cell.is-dimmed {
+  opacity: 0.22;
+}
+
+.system-cell-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.system-domain {
+  font-family: var(--dv-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-solar);
+}
+
+.system-name {
+  font-family: var(--dv-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.system-note {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.systems {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+  scroll-margin-top: var(--nav-height);
+}
+
+[data-verse="light"] .system-cell {
+  background: var(--bg-surface);
+}

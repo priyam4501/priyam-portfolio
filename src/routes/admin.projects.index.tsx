@@ -105,7 +105,7 @@ function AdminProjectsList() {
       </div>
 
       {error && (
-        <p role="alert" className="mt-6 text-sm text-red-400">
+        <p role="alert" className="mt-6 text-sm text-destructive">
           {(error as Error).message}
         </p>
       )}
@@ -213,7 +213,7 @@ function AdminProjectsList() {
                       onClick={() => setPendingDelete(project)}
                       aria-label={`Delete ${project.title}`}
                     >
-                      <Trash2 className="size-3.5 text-red-400" />
+                      <Trash2 className="size-3.5 text-destructive" />
                     </Button>
                   </div>
                 </td>

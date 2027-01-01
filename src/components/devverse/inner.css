@@ -1,0 +1,60 @@
+/* Layout for /projects, /projects/$slug, /experience and /contact. */
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: calc(var(--nav-height) + clamp(2.5rem, 6vw, 4.5rem)) var(--gutter) clamp(4rem, 9vw, 7rem);
+}
+
+.inner-lead {
+  max-width: 62ch;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+}
+
+.inner-lead + * {
+  margin-top: 2.5rem;
+}
+
+.inner-back {
+  display: inline-block;
+  margin-top: 3rem;
+}
+
+.inner-select {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--dv-font-mono);
+  font-size: 0.72rem;
+}
+
+.inner-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line-subtle);
+  margin-bottom: 2rem;
+}
+
+.inner-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.inner-gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line-subtle);
+}
+
+.inner h2.orbit-role,
+.inner-subhead {
+  margin-bottom: 1rem;
+}
+
+.inner-block {
+  margin-top: 4rem;
+}

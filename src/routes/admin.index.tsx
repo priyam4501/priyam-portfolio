@@ -54,7 +54,7 @@ function AdminDashboard() {
       <AdminPageHeader title="Dashboard" description="Live counts across your content tables." />
 
       {error && (
-        <p role="alert" className="mt-6 text-sm text-red-400">
+        <p role="alert" className="mt-6 text-sm text-destructive">
           {(error as Error).message}
         </p>
       )}

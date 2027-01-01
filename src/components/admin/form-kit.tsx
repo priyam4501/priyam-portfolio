@@ -51,7 +51,7 @@ export function Field({
       <Label>{label}</Label>
       {children}
       {hint && !error && <p className="text-xs text-muted-foreground">{hint}</p>}
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   );
 }
@@ -246,7 +246,7 @@ export function DeleteButton({
   return (
     <>
       <Button variant="ghost" size="sm" aria-label={`Delete ${label}`} onClick={() => setOpen(true)}>
-        <Trash2 className="size-3.5 text-red-400" />
+        <Trash2 className="size-3.5 text-destructive" />
       </Button>
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent>
