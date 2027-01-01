@@ -11,6 +11,7 @@ import "@/components/devverse/artifacts.css";
 import "@/components/devverse/inner.css";
 import "@/components/devverse/systems.css";
 
+import { errorMessage } from "@/lib/utils";
 export const Route = createFileRoute("/projects/")({
   loader: () => getProjectsData(),
   head: () => ({
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/projects/")({
   }),
   errorComponent: ({ error }) => (
     <div role="alert" className="p-10 text-muted-foreground">
-      Couldn't load projects: {error.message}
+      Couldn't load projects: {errorMessage(error)}
     </div>
   ),
   notFoundComponent: () => (

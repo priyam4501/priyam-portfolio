@@ -10,6 +10,7 @@ import { ExperiencePreview } from "@/components/home/experience-preview";
 import { ContactCta } from "@/components/home/contact-cta";
 import { getHomeData } from "@/lib/content.functions";
 
+import { errorMessage } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   loader: () => getHomeData(),
   head: ({ loaderData }) => {
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/")({
   },
   errorComponent: ({ error }) => (
     <div role="alert" className="p-10 text-muted-foreground">
-      Couldn't load site content: {error.message}
+      Couldn't load site content: {errorMessage(error)}
     </div>
   ),
   notFoundComponent: () => <div className="p-10 text-muted-foreground">Nothing here yet.</div>,

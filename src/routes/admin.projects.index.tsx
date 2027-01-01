@@ -39,7 +39,11 @@ function AdminProjectsList() {
   const queryClient = useQueryClient();
   const [pendingDelete, setPendingDelete] = useState<AdminProjectRow | null>(null);
 
-  const { data: projects = [], isLoading, error } = useQuery({
+  const {
+    data: projects = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["admin", "projects"],
     queryFn: listAdminProjects,
   });
@@ -148,7 +152,7 @@ function AdminProjectsList() {
                       className="h-10 w-16 rounded object-cover"
                     />
                   ) : (
-                    <div className="visual-shell h-10 w-16 rounded" aria-hidden />
+                    <div className="bg-muted h-10 w-16 rounded" aria-hidden />
                   )}
                 </td>
                 <td className="px-4 py-3">

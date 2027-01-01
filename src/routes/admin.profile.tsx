@@ -63,7 +63,7 @@ function ImageField({
   return (
     <Field label={label} hint={hint}>
       <div className="flex items-center gap-4">
-        <div className="visual-shell flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border">
+        <div className="bg-muted flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border">
           {value ? (
             <img src={value} alt={`${label} preview`} className="size-full object-cover" />
           ) : (
@@ -72,7 +72,11 @@ function ImageField({
         </div>
         <div className="flex flex-col gap-2">
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm hover:border-accent">
-            {uploading ? <Loader2 className="size-4 animate-spin" /> : <ImagePlus className="size-4" />}
+            {uploading ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <ImagePlus className="size-4" />
+            )}
             {value ? "Replace" : "Upload"}
             <input
               type="file"
@@ -102,7 +106,11 @@ function AdminProfile() {
   const [values, setValues] = useState<ProfileValues | null>(null);
   const [errors, setErrors] = useState<Errors>({});
 
-  const { data: row, isLoading, error } = useQuery({
+  const {
+    data: row,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["admin", "profile"],
     queryFn: getProfile,
   });

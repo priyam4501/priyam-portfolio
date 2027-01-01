@@ -7,6 +7,7 @@ import { getExperienceData } from "@/lib/content.functions";
 
 import "@/components/devverse/inner.css";
 
+import { errorMessage } from "@/lib/utils";
 export const Route = createFileRoute("/experience")({
   loader: () => getExperienceData(),
   head: () => ({
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/experience")({
   }),
   errorComponent: ({ error }) => (
     <div role="alert" className="p-10 text-muted-foreground">
-      Couldn't load experience: {error.message}
+      Couldn't load experience: {errorMessage(error)}
     </div>
   ),
   notFoundComponent: () => (
