@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="SettlementMinimizer.java code snippet">
+  <rect width="760" height="250" fill="#0d0d11"/>
+  <g font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <text x="20" y="34" fill="#676661">// Reduces N group debts into minimum settlement transactions</text>
+    <text x="20" y="60"><tspan fill="#ff4d1c">public</tspan><tspan fill="#f4f2ed"> List&lt;Transaction&gt; </tspan><tspan fill="#d4a853">minimize</tspan><tspan fill="#f4f2ed">(Map&lt;Long, BigDecimal&gt; netBalances) {</tspan></text>
+    <text x="42" y="86"><tspan fill="#f4f2ed">PriorityQueue&lt;Node&gt; creditors = </tspan><tspan fill="#ff4d1c">new</tspan><tspan fill="#f4f2ed"> PriorityQueue&lt;&gt;(maxHeap);</tspan></text>
+    <text x="42" y="112"><tspan fill="#f4f2ed">PriorityQueue&lt;Node&gt; debtors = </tspan><tspan fill="#ff4d1c">new</tspan><tspan fill="#f4f2ed"> PriorityQueue&lt;&gt;(minHeap);</tspan></text>
+    <text x="42" y="156"><tspan fill="#ff4d1c">while</tspan><tspan fill="#f4f2ed"> (!creditors.isEmpty() &amp;&amp; !debtors.isEmpty()) {</tspan></text>
+    <text x="64" y="182"><tspan fill="#d4a853">settlePair</tspan><tspan fill="#f4f2ed">(creditors.poll(), debtors.poll()); </tspan><tspan fill="#676661">// O(N log N)</tspan></text>
+    <text x="42" y="208" fill="#f4f2ed">}</text>
+    <text x="42" y="232"><tspan fill="#ff4d1c">return</tspan><tspan fill="#f4f2ed"> settlements;</tspan></text>
+    <text x="20" y="246" fill="#f4f2ed">}</text>
+  </g>
+</svg>

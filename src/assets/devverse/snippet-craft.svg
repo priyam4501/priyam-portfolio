@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="SettingsController.java code snippet">
+  <rect width="760" height="250" fill="#0d0d11"/>
+  <g font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <text x="20" y="34" fill="#676661">// Atomic multi-tier assignment across catalogs, items &amp; variants</text>
+    <text x="20" y="60"><tspan fill="#3ecf8e">@PostMapping</tspan><tspan fill="#f4f2ed">(</tspan><tspan fill="#3ecf8e">"/update_settings"</tspan><tspan fill="#f4f2ed">)</tspan></text>
+    <text x="20" y="86" fill="#3ecf8e">@Transactional</text>
+    <text x="20" y="112"><tspan fill="#ff4d1c">public</tspan><tspan fill="#f4f2ed"> ResponseEntity&lt;Map&lt;String, String&gt;&gt; </tspan><tspan fill="#d4a853">updateSettings</tspan><tspan fill="#f4f2ed">(SettingsRequest req) {</tspan></text>
+    <text x="42" y="138"><tspan fill="#f4f2ed">modifierAssignmentService.</tspan><tspan fill="#d4a853">syncCatalogs</tspan><tspan fill="#f4f2ed">(req.catalogIds());</tspan></text>
+    <text x="42" y="164"><tspan fill="#f4f2ed">modifierAssignmentService.</tspan><tspan fill="#d4a853">syncItems</tspan><tspan fill="#f4f2ed">(req.itemIds());</tspan></text>
+    <text x="42" y="190"><tspan fill="#f4f2ed">modifierAssignmentService.</tspan><tspan fill="#d4a853">syncVariants</tspan><tspan fill="#f4f2ed">(req.variantIds());</tspan></text>
+    <text x="42" y="216"><tspan fill="#ff4d1c">return</tspan><tspan fill="#f4f2ed"> ResponseEntity.</tspan><tspan fill="#d4a853">ok</tspan><tspan fill="#f4f2ed">(Map.</tspan><tspan fill="#d4a853">of</tspan><tspan fill="#f4f2ed">(</tspan><tspan fill="#3ecf8e">"status"</tspan><tspan fill="#f4f2ed">, </tspan><tspan fill="#3ecf8e">"synchronized"</tspan><tspan fill="#f4f2ed">));</tspan></text>
+    <text x="20" y="240" fill="#f4f2ed">}</text>
+  </g>
+</svg>
