@@ -1,0 +1,149 @@
+/* Command menu, copied from Dev-Verse styles/main.css. */
+.cmd-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(9, 9, 11, 0.75);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: start center;
+  padding-top: min(16vh, 140px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
+}
+
+.cmd-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cmd-dialog {
+  width: min(580px, 92vw);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-medium);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line-subtle);
+  gap: 0.75rem;
+}
+
+.cmd-prompt {
+  font-family: var(--dv-font-mono);
+  color: var(--accent-solar);
+  font-weight: 600;
+}
+
+.cmd-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--ink-primary);
+  font-family: var(--dv-font-mono);
+  font-size: 0.9rem;
+}
+
+.cmd-input:focus {
+  outline: none;
+}
+
+.cmd-close {
+  flex-shrink: 0;
+  font-family: var(--dv-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line-medium);
+  color: var(--ink-secondary);
+  background: rgba(244, 242, 237, 0.02);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.cmd-close:hover {
+  border-color: var(--accent-solar);
+  color: var(--accent-solar);
+  background: rgba(255, 77, 28, 0.08);
+}
+
+html:has(body.is-modal-open),
+body.is-modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.is-modal-open main,
+body.is-modal-open .hud-nav,
+body.is-modal-open .depth-rail,
+body.is-modal-open .site-footer {
+  pointer-events: none;
+  user-select: none;
+}
+
+.cmd-list {
+  max-height: 340px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--dv-font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  text-align: left;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.cmd-item:hover,
+.cmd-item.is-selected {
+  background: rgba(255, 77, 28, 0.12);
+  color: var(--ink-primary);
+}
+
+.cmd-item-hint {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.arch-code-img-wrap {
+  background: #0d0d11;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.arch-code-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Reduced Motion */
+
+[data-verse="light"] .cmd-modal {
+  background: rgba(20, 20, 24, 0.35);
+}
+
+[data-verse="light"] .cmd-dialog {
+  background: #ffffff;
+  box-shadow: 0 24px 64px rgba(20, 20, 24, 0.16);
+}

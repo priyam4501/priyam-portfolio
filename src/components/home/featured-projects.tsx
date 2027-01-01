@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "@tanstack/react-router";
 
@@ -23,6 +23,16 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
     setSelected(project);
     setOpen(true);
   };
+
+  // The command menu asks for a drawer by project slug.
+  useEffect(() => {
+    const onInspect = (event: Event) => {
+      const project = projects.find((item) => item.slug === (event as CustomEvent).detail);
+      if (project) inspect(project);
+    };
+    window.addEventListener("dv:inspect", onInspect);
+    return () => window.removeEventListener("dv:inspect", onInspect);
+  }, [projects]);
 
   return (
     <Reveal as="section" id="projects" className="artifacts">

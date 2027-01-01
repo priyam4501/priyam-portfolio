@@ -108,6 +108,7 @@ export function Hero({
           <span className="scroll-cue-line" />
           <span>Scroll to traverse sectors</span>
         </div>
+        <span>Press ⌘K / Ctrl+K for Command Jump</span>
       </div>
     </section>
   );

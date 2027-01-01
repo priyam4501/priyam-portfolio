@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { CommandMenu } from "@/components/devverse/command-menu";
 import { DepthRail } from "@/components/devverse/depth-rail";
 import { SECTORS, useActiveSector } from "@/components/devverse/sectors";
 import { VerseToggle } from "@/components/devverse/verse-toggle";
@@ -28,7 +29,6 @@ export function Navbar() {
       hash={id}
       activeOptions={{ includeHash: true }}
       className={active === id ? "hud-link is-active" : "hud-link"}
-      onClick={() => setOpen(false)}
     >
       {label}
     </Link>
@@ -51,6 +51,9 @@ export function Navbar() {
 
         <div className="hud-actions">
           <VerseToggle />
+          <button type="button" className="hud-cmd-btn" onClick={() => setOpen(true)}>
+            CMD <span className="hud-kbd">⌘K</span>
+          </button>
           <button
             type="button"
             className={warp ? "hud-warp-btn is-active" : "hud-warp-btn"}
@@ -63,19 +66,14 @@ export function Navbar() {
           <button
             type="button"
             className="hud-mobile-toggle"
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
+            aria-haspopup="dialog"
+            onClick={() => setOpen(true)}
           >
-            {open ? "Close" : "Menu"}
+            Menu
           </button>
         </div>
-
-        {open && (
-          <nav className="hud-menu" aria-label="Mobile Navigation">
-            {links}
-          </nav>
-        )}
       </header>
+      <CommandMenu open={open} onOpenChange={setOpen} />
       {pathname === "/" && <DepthRail active={active} />}
     </>
   );
