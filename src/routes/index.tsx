@@ -50,7 +50,7 @@ function Index() {
         <FeaturedProjects projects={featured} />
         <Skills skills={skills} />
         <ExperiencePreview roles={roles} />
-        <ContactCta socials={socials} />
+        <ContactCta profile={profile} socials={socials} />
       </main>
       <Footer />
     </div>

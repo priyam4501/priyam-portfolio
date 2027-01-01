@@ -1,9 +1,12 @@
-import { Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
-import { ArrowRight, Github, Globe, Linkedin, Mail } from "lucide-react";
+import { useState } from "react";
+import { Github, Globe, Linkedin, Mail } from "lucide-react";
 
-import { Reveal, RevealItem, usePress } from "@/components/motion/reveal";
-import type { SocialLink } from "@/lib/content";
+import { ContactForm } from "@/components/contact/contact-form";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
+import type { Profile, SocialLink } from "@/lib/content";
+
+// The phone number is not stored in Supabase. Set to "" to hide it.
+const PHONE = "+91-9140814863";
 
 export function socialIcon(platform: string) {
   const key = platform.toLowerCase();
@@ -13,54 +16,99 @@ export function socialIcon(platform: string) {
   return Globe;
 }
 
-const MotionLink = motion.create(Link);
+function CopyChip({ value }: { value: string }) {
+  const [copied, setCopied] = useState(false);
 
-export function ContactCta({ socials }: { socials: SocialLink[] }) {
-  const press = usePress();
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Clipboard blocked: the value stays visible to copy by hand.
+    }
+  };
 
   return (
-    <Reveal as="section" id="contact" className="mx-auto max-w-5xl scroll-mt-16 px-6 py-24">
-      <div className="rounded-xl border border-border bg-card px-6 py-14 text-center sm:px-12">
-        <RevealItem as="p" className="label-mono">
-          05 / Say hello
-        </RevealItem>
-        <RevealItem as="h2" className="mt-3 text-h2">
-          Let's build something reliable
-        </RevealItem>
-        <RevealItem
-          as="p"
-          className="mx-auto mt-4 max-w-xl text-small leading-relaxed text-muted-foreground"
-        >
-          I'm currently open to full-time Java full-stack roles. If you have a
-          position or project in mind, I'd love to hear about it.
+    <button type="button" className="copy-chip" onClick={copy}>
+      {copied ? "Copied" : "Copy"}
+    </button>
+  );
+}
+
+export function ContactCta({
+  profile,
+  socials,
+}: {
+  profile: Profile | null;
+  socials: SocialLink[];
+}) {
+  const mailLink = socials.find((social) => social.url.startsWith("mailto:"));
+  const email = profile?.email || mailLink?.url.replace("mailto:", "");
+  const links = socials.filter((social) => !social.url.startsWith("mailto:"));
+
+  return (
+    <Reveal as="section" id="contact" className="transmit">
+      <RevealItem className="sector-header">
+        <div>
+          <span className="sector-kicker">05 // Subspace Uplink</span>
+          <h2 className="sector-title">Initiate Transmission</h2>
+        </div>
+        <p className="sector-meta">
+          Open to high-impact engineering roles, architecture discussions, and product
+          collaborations.
+        </p>
+      </RevealItem>
+
+      <div className="transmit-grid">
+        <RevealItem>
+          <h3 className="transmit-headline">Let's build something resilient together.</h3>
+          <p className="transmit-sub">
+            Whether you're scaling a backend platform, shipping a complex product module, or looking
+            for a full-stack engineer who cares deeply about both architecture and craft, my
+            frequency is open.
+          </p>
+
+          <div className="direct-channels">
+            {email && (
+              <div className="channel-row">
+                <span className="channel-label">Email</span>
+                <span className="channel-value">
+                  <a href={`mailto:${email}`}>{email}</a>
+                  <CopyChip value={email} />
+                </span>
+              </div>
+            )}
+            {PHONE && (
+              <div className="channel-row">
+                <span className="channel-label">Phone</span>
+                <span className="channel-value">
+                  <a href={`tel:${PHONE.replaceAll("-", "")}`}>{PHONE}</a>
+                  <CopyChip value={PHONE} />
+                </span>
+              </div>
+            )}
+            {links.map(({ platform, url }) => (
+              <div key={platform} className="channel-row">
+                <span className="channel-label">{platform}</span>
+                <span className="channel-value">
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    {url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗
+                  </a>
+                </span>
+              </div>
+            ))}
+            {profile?.location && (
+              <div className="channel-row">
+                <span className="channel-label">Base</span>
+                <span className="channel-value">{profile.location}</span>
+              </div>
+            )}
+          </div>
         </RevealItem>
 
-        <RevealItem className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <MotionLink
-            {...press}
-            to="/contact"
-            className="group inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-small font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            Get in Touch
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </MotionLink>
-          {socials.map(({ platform, url }) => {
-            const Icon = socialIcon(platform);
-            const external = !url.startsWith("mailto:");
-            return (
-              <motion.a
-                {...press}
-                key={platform}
-                href={url}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
-                aria-label={platform}
-                className="flex size-10 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-accent hover:text-accent"
-              >
-                <Icon className="size-4" />
-              </motion.a>
-            );
-          })}
+        <RevealItem>
+          <ContactForm />
         </RevealItem>
       </div>
     </Reveal>
