@@ -9,6 +9,7 @@ import "@/components/devverse/artifacts.css";
 import "@/components/devverse/inner.css";
 import "@/components/devverse/orbit.css";
 
+import { errorMessage } from "@/lib/utils";
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ params }) => {
     const { project, related } = await getProjectDetail({
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/projects/$slug")({
   }),
   errorComponent: ({ error }) => (
     <div role="alert" className="p-10 text-muted-foreground">
-      Couldn't load this project: {error.message}
+      Couldn't load this project: {errorMessage(error)}
     </div>
   ),
   notFoundComponent: () => (

@@ -1,11 +1,6 @@
-/* Admin: Dev-Verse square corners, mono labels and error color. */
+/* Admin: Dev-Verse square corners and mono labels. */
 body:has(.dv-admin) {
   --radius: 0px;
-  --destructive: #f87171;
-}
-
-[data-verse="light"] body:has(.dv-admin) {
-  --destructive: #b91c1c;
 }
 
 .dv-admin .admin-nav-link {

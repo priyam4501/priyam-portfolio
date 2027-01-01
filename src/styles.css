@@ -8,12 +8,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Portfolio design system — dark, minimal, professional.
- * Accent: restrained cool teal (oklch). No gradients, no neon.
- * Fonts: Space Grotesk (display) + Inter (body). Mono utility uses the
- * system monospace stack so we stay at 2 loaded families.
- */
+/* Colors and fonts come from Dev-Verse: see tokens.css and page.css. */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -45,9 +40,9 @@
 }
 
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --font-display: var(--dv-font-display);
+  --font-sans: var(--dv-font-sans);
+  --font-mono: var(--dv-font-mono);
 
   /* Type scale — h1..h6, body, small */
   --text-h1: 3rem;
@@ -66,39 +61,6 @@
   --text-body--line-height: 1.65;
   --text-small: 0.8125rem;
   --text-small--line-height: 1.5;
-}
-
-:root {
-  --radius: 0.5rem;
-
-  /* Surfaces */
-  --background: oklch(0.145 0.01 250);
-  --foreground: oklch(0.93 0.008 250);
-  --surface: oklch(0.18 0.012 250);
-  --surface-foreground: oklch(0.93 0.008 250);
-  --card: oklch(0.18 0.012 250);
-  --card-foreground: oklch(0.93 0.008 250);
-  --popover: oklch(0.18 0.012 250);
-  --popover-foreground: oklch(0.93 0.008 250);
-
-  /* Text */
-  --muted: oklch(0.21 0.012 250);
-  --muted-foreground: oklch(0.65 0.015 250);
-  --secondary: oklch(0.21 0.012 250);
-  --secondary-foreground: oklch(0.93 0.008 250);
-
-  /* Accent: restrained cool teal */
-  --primary: oklch(0.78 0.11 195);
-  --primary-foreground: oklch(0.16 0.02 250);
-  --accent: oklch(0.78 0.11 195);
-  --accent-foreground: oklch(0.16 0.02 250);
-
-  --destructive: oklch(0.65 0.19 25);
-  --destructive-foreground: oklch(0.97 0.005 250);
-
-  --border: oklch(0.26 0.012 250);
-  --input: oklch(0.26 0.012 250);
-  --ring: oklch(0.78 0.11 195);
 }
 
 @layer base {
@@ -175,18 +137,4 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
-}
-
-/* Reserved-space visual: subtle dot grid over a deep radial wash.
-   Used by HeroVisual until the real 3D embed replaces it. */
-@utility visual-shell {
-  background:
-    radial-gradient(ellipse 80% 60% at 60% 40%, oklch(0.24 0.03 220 / 0.55), transparent 70%),
-    var(--color-surface);
-}
-
-@utility visual-grid {
-  background-image: radial-gradient(circle, oklch(0.78 0.11 195 / 0.14) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 75%);
 }

@@ -8,6 +8,7 @@ import { getContactData } from "@/lib/content.functions";
 
 import "@/components/devverse/inner.css";
 
+import { errorMessage } from "@/lib/utils";
 export const Route = createFileRoute("/contact")({
   loader: () => getContactData(),
   head: () => ({
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/contact")({
   }),
   errorComponent: ({ error }) => (
     <div role="alert" className="p-10 text-muted-foreground">
-      Couldn't load contact details: {error.message}
+      Couldn't load contact details: {errorMessage(error)}
     </div>
   ),
   notFoundComponent: () => <div className="p-10 text-muted-foreground">Nothing here.</div>,
