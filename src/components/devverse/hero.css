@@ -1,0 +1,361 @@
+/* Hero, telemetry panel and buttons, copied from Dev-Verse styles/main.css. */
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.75rem;
+  background: var(--ink-primary);
+  color: var(--bg-void);
+  font-family: var(--dv-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    transform 0.3s var(--ease-out-expo),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-solar);
+  color: var(--bg-void);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.75rem;
+  border: 1px solid var(--line-medium);
+  color: var(--ink-primary);
+  font-family: var(--dv-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(244, 242, 237, 0.02);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.3s var(--ease-out-expo);
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink-primary);
+  background: rgba(244, 242, 237, 0.07);
+}
+
+/* ==========================================================================
+   SECTOR 00: HERO / ORIGIN
+   ========================================================================== */
+
+.hero {
+  min-height: 100vh;
+  padding-top: calc(var(--nav-height) + clamp(1.75rem, 4vh, 3.5rem));
+  padding-bottom: clamp(1.75rem, 4vh, 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  margin: auto 0;
+}
+
+.hero-grid > * {
+  min-width: 0;
+}
+
+.hero-coord-line {
+  font-family: var(--dv-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin-bottom: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-coord-line .accent-bar {
+  width: 28px;
+  height: 1px;
+  background: var(--accent-solar);
+  display: inline-block;
+}
+
+.hero-headline {
+  font-family: var(--dv-font-display);
+  font-size: clamp(2rem, 3.8vw, 3.85rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.35rem;
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.line-mask-inner {
+  display: block;
+  transform: translateY(108%);
+  transition: transform 0.95s var(--ease-out-expo);
+}
+
+body.is-ready .line-mask-inner {
+  transform: translateY(0);
+}
+
+body.is-ready .line-mask:nth-child(2) .line-mask-inner {
+  transition-delay: 0.1s;
+}
+
+body.is-ready .line-mask:nth-child(3) .line-mask-inner {
+  transition-delay: 0.2s;
+}
+
+.hero-headline .accent-word {
+  color: var(--accent-solar);
+}
+
+.hero-lead {
+  font-size: clamp(0.96rem, 1.18vw, 1.1rem);
+  color: var(--ink-secondary);
+  max-width: 580px;
+  line-height: 1.62;
+  margin-bottom: 1.75rem;
+}
+
+.hero-lead strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Hero Right Spatial Telemetry Card */
+.hero-telemetry {
+  border: 1px solid var(--line-subtle);
+  background: rgba(17, 17, 20, 0.62);
+  backdrop-filter: blur(12px);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-self: end;
+}
+
+.telemetry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--dv-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line-subtle);
+  white-space: nowrap;
+}
+
+.telemetry-live {
+  color: var(--accent-emerald);
+}
+
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.84rem;
+}
+
+.telemetry-key {
+  font-family: var(--dv-font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.telemetry-val {
+  font-family: var(--dv-font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-primary);
+  text-align: right;
+}
+
+/* Hero Bottom Bar */
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--line-subtle);
+  font-family: var(--dv-font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink-secondary);
+}
+
+.scroll-cue-line {
+  width: 36px;
+  height: 1px;
+  background: var(--line-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-solar);
+  transform: translateX(-100%);
+  animation: cueSlide 2.2s var(--ease-in-out-quart) infinite;
+}
+
+@keyframes cueSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .hero-telemetry {
+    width: 100%;
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-headline {
+    font-size: clamp(1.5rem, 7.6vw, 2.2rem);
+  }
+  .telemetry-header {
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+  .telemetry-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .telemetry-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .telemetry-val {
+    text-align: left;
+    word-break: break-word;
+  }
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-secondary {
+    justify-content: center;
+  }
+}
+
+[data-verse="light"] .hero-telemetry {
+  background: #ffffff;
+  box-shadow: 0 2px 14px rgba(20, 20, 24, 0.05);
+}
+
+.hero {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  align-self: end;
+}
+
+.hero-side .hero-telemetry {
+  width: 100%;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--dv-font-mono);
+  font-size: 0.78rem;
+}
+
+.hero-badge img {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-solar);
+  object-fit: cover;
+  object-position: top;
+}
+
+/* If the script never loads, the headline still appears. */
+body:not(.is-ready) .line-mask-inner {
+  animation: dvLineShow 0s 6s forwards;
+}
+
+@keyframes dvLineShow {
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-mask-inner {
+    transition: none;
+    transform: none;
+  }
+  .scroll-cue-line::after {
+    animation: none;
+  }
+}

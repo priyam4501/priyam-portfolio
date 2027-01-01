@@ -34,27 +34,19 @@ export const Route = createFileRoute("/")({
       Couldn't load site content: {error.message}
     </div>
   ),
-  notFoundComponent: () => (
-    <div className="p-10 text-muted-foreground">Nothing here yet.</div>
-  ),
+  notFoundComponent: () => <div className="p-10 text-muted-foreground">Nothing here yet.</div>,
   component: Index,
 });
 
 function Index() {
-  const { profile, featured, skills, roles, socials, resume, projectCount } =
-    Route.useLoaderData();
+  const { profile, featured, skills, roles, socials, resume, projectCount } = Route.useLoaderData();
 
   return (
     <div className="dv-page min-h-screen text-foreground">
       <Navbar />
       <main>
-        <Hero profile={profile} resume={resume} />
-        <About
-          profile={profile}
-          roles={roles}
-          projectCount={projectCount}
-          skills={skills}
-        />
+        <Hero profile={profile} resume={resume} roles={roles} skills={skills} />
+        <About profile={profile} roles={roles} projectCount={projectCount} skills={skills} />
         <FeaturedProjects projects={featured} />
         <Skills skills={skills} />
         <ExperiencePreview roles={roles} />
