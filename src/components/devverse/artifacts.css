@@ -55,12 +55,13 @@
   padding: 0.35rem 0.7rem;
   background: rgba(9, 9, 11, 0.82);
   backdrop-filter: blur(8px);
-  border: 1px solid var(--line-medium);
+  /* The chip is dark in both themes, so its colours must not follow the theme. */
+  border: 1px solid rgba(255, 255, 255, 0.18);
   font-family: var(--dv-font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-primary);
+  color: #f4f4f5;
 }
 
 .artifact-index {
