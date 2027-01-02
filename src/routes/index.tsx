@@ -40,14 +40,20 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { profile, featured, skills, roles, socials, resume, projectCount } = Route.useLoaderData();
+  const { profile, featured, skills, roles, socials, resume, projectCount, experienceYears } =
+    Route.useLoaderData();
 
   return (
     <div className="dv-page min-h-screen text-foreground">
       <Navbar />
       <main>
         <Hero profile={profile} resume={resume} roles={roles} skills={skills} />
-        <About profile={profile} roles={roles} projectCount={projectCount} skills={skills} />
+        <About
+          profile={profile}
+          experienceYears={experienceYears}
+          projectCount={projectCount}
+          skills={skills}
+        />
         <FeaturedProjects projects={featured} />
         <Skills skills={skills} />
         <ExperiencePreview roles={roles} />

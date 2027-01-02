@@ -161,3 +161,33 @@ export function stackTagsOf(projects: Project[]): string[] {
 export function categoriesOf(projects: Project[]): string[] {
   return Array.from(new Set(projects.map((p) => p.category))).sort();
 }
+
+/**
+ * Total experience from the timeline dates. Overlapping roles count once,
+ * gaps between roles are not counted, and a role with no end date runs to today.
+ */
+export function experienceYearsLabel(
+  entries: { start_date: string; end_date: string | null }[],
+  today = new Date(),
+): string {
+  const monthIndex = (date: string) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
+  const now = today.getFullYear() * 12 + today.getMonth();
+
+  const ranges = entries
+    .map((e) => {
+      const end = e.end_date ? Math.min(monthIndex(e.end_date), now) : now;
+      return [monthIndex(e.start_date), end + 1] as const;
+    })
+    .filter(([start, end]) => end > start)
+    .sort((a, b) => a[0] - b[0]);
+
+  let months = 0;
+  let coveredUntil = 0;
+  for (const [start, end] of ranges) {
+    months += Math.max(0, end - Math.max(start, coveredUntil));
+    coveredUntil = Math.max(coveredUntil, end);
+  }
+
+  if (months === 0) return "—";
+  return months < 12 ? "<1" : `${Math.floor(months / 12)}+`;
+}
