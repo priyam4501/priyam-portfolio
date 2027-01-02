@@ -625,3 +625,29 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     lastUpdated: timestamps.sort().at(-1) ?? null,
   };
 }
+
+/* ---------------------------------------------------------------- messages */
+
+export type ContactMessageRow = {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  created_at: string;
+};
+
+export async function listContactMessages(): Promise<ContactMessageRow[]> {
+  const { data, error } = await supabase
+    .from("contact_messages")
+    .select("id,name,email,message,created_at")
+    .order("created_at", { ascending: false });
+  if (error) throw translate(error);
+  return data ?? [];
+}
+
+export async function deleteContactMessage(id: string) {
+  // select() shows whether a row was really removed: RLS can block a delete silently.
+  const { data, error } = await supabase.from("contact_messages").delete().eq("id", id).select("id");
+  if (error) throw translate(error);
+  if (!data?.length) throw new Error("The message was not deleted. Check the database policies.");
+}

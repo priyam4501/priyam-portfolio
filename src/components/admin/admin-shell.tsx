@@ -10,6 +10,7 @@ import {
   Link2,
   Loader2,
   LogOut,
+  Mail,
   Menu,
   User,
   Wrench,
@@ -23,6 +24,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const NAV = [
   { label: "Dashboard", icon: LayoutDashboard, to: "/admin", exact: true },
+  { label: "Messages", icon: Mail, to: "/admin/messages", exact: false },
   { label: "Projects", icon: FolderKanban, to: "/admin/projects", exact: false },
   { label: "Experience", icon: Briefcase, to: "/admin/experience", exact: false },
   { label: "Skills", icon: Wrench, to: "/admin/skills", exact: false },

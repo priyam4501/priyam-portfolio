@@ -14,17 +14,31 @@ export function ContactForm() {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    setStatus("submitting");
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
     setErrorMessage(null);
 
-    const { error } = await supabase.from("contact_messages").insert({
-      name: String(data.get("name") ?? "").trim(),
-      email: String(data.get("email") ?? "").trim(),
-      message: String(data.get("message") ?? "").trim(),
-    });
+    // Hidden field that people never see. Only bots fill it in.
+    if (data.get("contact_extra")) {
+      form.reset();
+      setStatus("success");
+      return;
+    }
+
+    if (!name || !email || !message) {
+      setErrorMessage("Please fill in your name, email and message.");
+      setStatus("error");
+      return;
+    }
+
+    setStatus("submitting");
+
+    const { error } = await supabase.from("contact_messages").insert({ name, email, message });
 
     if (error) {
-      setErrorMessage(error.message);
+      console.error(error);
+      setErrorMessage("Your message could not be sent.");
       setStatus("error");
       return;
     }
@@ -35,6 +49,14 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="transmit-form">
+      <input
+        name="contact_extra"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ display: "none" }}
+      />
       <div className="field-group">
         <label htmlFor="contact-name" className="field-label">
           {"01 // Your Name"}
@@ -42,6 +64,7 @@ export function ContactForm() {
         <input
           id="contact-name"
           name="name"
+          maxLength={120}
           type="text"
           required
           placeholder="e.g. Aarav Mehta"
@@ -55,6 +78,7 @@ export function ContactForm() {
         <input
           id="contact-email"
           name="email"
+          maxLength={200}
           type="email"
           required
           placeholder="you@company.com"
@@ -68,6 +92,7 @@ export function ContactForm() {
         <textarea
           id="contact-message"
           name="message"
+          maxLength={5000}
           required
           placeholder="Tell me about the system, role, or problem we're solving..."
           className="field-textarea"

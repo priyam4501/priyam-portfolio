@@ -17,6 +17,7 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminCodingStatsRouteImport } from './routes/admin.coding-stats'
 import { Route as AdminExperienceRouteImport } from './routes/admin.experience'
+import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
 import { Route as AdminProfileRouteImport } from './routes/admin.profile'
 import { Route as AdminResumeRouteImport } from './routes/admin.resume'
 import { Route as AdminSkillsRouteImport } from './routes/admin.skills'
@@ -66,6 +67,11 @@ const AdminCodingStatsRoute = AdminCodingStatsRouteImport.update({
 const AdminExperienceRoute = AdminExperienceRouteImport.update({
   id: '/experience',
   path: '/experience',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMessagesRoute = AdminMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminProfileRoute = AdminProfileRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRouteWithChildren
   '/admin/coding-stats': typeof AdminCodingStatsRoute
   '/admin/experience': typeof AdminExperienceRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/profile': typeof AdminProfileRoute
   '/admin/resume': typeof AdminResumeRoute
   '/admin/skills': typeof AdminSkillsRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/admin/coding-stats': typeof AdminCodingStatsRoute
   '/admin/experience': typeof AdminExperienceRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/profile': typeof AdminProfileRoute
   '/admin/resume': typeof AdminResumeRoute
   '/admin/skills': typeof AdminSkillsRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRouteWithChildren
   '/admin/coding-stats': typeof AdminCodingStatsRoute
   '/admin/experience': typeof AdminExperienceRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/profile': typeof AdminProfileRoute
   '/admin/resume': typeof AdminResumeRoute
   '/admin/skills': typeof AdminSkillsRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/admin/coding-stats'
     | '/admin/experience'
+    | '/admin/messages'
     | '/admin/profile'
     | '/admin/resume'
     | '/admin/skills'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/admin/coding-stats'
     | '/admin/experience'
+    | '/admin/messages'
     | '/admin/profile'
     | '/admin/resume'
     | '/admin/skills'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/admin/coding-stats'
     | '/admin/experience'
+    | '/admin/messages'
     | '/admin/profile'
     | '/admin/resume'
     | '/admin/skills'
@@ -306,6 +318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminExperienceRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/messages': {
+      id: '/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AdminMessagesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/profile': {
       id: '/admin/profile'
       path: '/profile'
@@ -382,6 +401,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminCodingStatsRoute: typeof AdminCodingStatsRoute
   AdminExperienceRoute: typeof AdminExperienceRoute
+  AdminMessagesRoute: typeof AdminMessagesRoute
   AdminProfileRoute: typeof AdminProfileRoute
   AdminResumeRoute: typeof AdminResumeRoute
   AdminSkillsRoute: typeof AdminSkillsRoute
@@ -395,6 +415,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminCodingStatsRoute: AdminCodingStatsRoute,
   AdminExperienceRoute: AdminExperienceRoute,
+  AdminMessagesRoute: AdminMessagesRoute,
   AdminProfileRoute: AdminProfileRoute,
   AdminResumeRoute: AdminResumeRoute,
   AdminSkillsRoute: AdminSkillsRoute,
