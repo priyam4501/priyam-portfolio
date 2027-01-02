@@ -10,6 +10,7 @@ import {
   DeleteButton,
   EmptyRow,
   Field,
+  RowMenu,
 } from "@/components/admin/form-kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,7 +40,11 @@ function AdminResume() {
   const [label, setLabel] = useState("");
   const [fileError, setFileError] = useState<string | null>(null);
 
-  const { data: rows = [], isLoading, error } = useQuery({
+  const {
+    data: rows = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["admin", "resumes"],
     queryFn: listResumes,
   });
@@ -112,7 +117,11 @@ function AdminResume() {
           disabled={!file || upload.isPending}
           onClick={() => file && upload.mutate({ pdf: file, versionLabel: label.trim() })}
         >
-          {upload.isPending ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
+          {upload.isPending ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <Upload className="size-4" />
+          )}
           Upload version
         </Button>
       </div>
@@ -125,10 +134,12 @@ function AdminResume() {
 
       <AdminTable columns={["Version", "Size", "Uploaded", "Status", "Actions"]} minWidth={680}>
         {isLoading && <EmptyRow colSpan={5}>Loading versions…</EmptyRow>}
-        {!isLoading && rows.length === 0 && <EmptyRow colSpan={5}>No resume uploaded yet.</EmptyRow>}
+        {!isLoading && rows.length === 0 && (
+          <EmptyRow colSpan={5}>No resume uploaded yet.</EmptyRow>
+        )}
         {rows.map((row) => (
           <tr key={row.id} className="border-t border-border">
-            <td className="px-4 py-3">
+            <td data-cell="title" className="px-4 py-3">
               <a
                 href={row.file_url}
                 target="_blank"
@@ -139,11 +150,13 @@ function AdminResume() {
                 {row.version_label || "Untitled version"}
               </a>
             </td>
-            <td className="px-4 py-3 text-muted-foreground">{row.file_size_label ?? "—"}</td>
-            <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+            <td data-label="Size" className="px-4 py-3 text-muted-foreground">
+              {row.file_size_label ?? "—"}
+            </td>
+            <td data-label="Uploaded" className="px-4 py-3 font-mono text-xs text-muted-foreground">
               {new Date(row.created_at).toISOString().slice(0, 10)}
             </td>
-            <td className="px-4 py-3">
+            <td data-label="Status" className="px-4 py-3">
               {row.is_active ? (
                 <span className="inline-flex items-center gap-1 text-xs text-accent">
                   <CheckCircle2 className="size-3.5" /> Active
@@ -152,8 +165,8 @@ function AdminResume() {
                 <span className="text-xs text-muted-foreground">Archived</span>
               )}
             </td>
-            <td className="px-4 py-3">
-              <div className="flex justify-end gap-2">
+            <td data-cell="actions" className="px-4 py-3">
+              <div className="hidden justify-end gap-2 md:flex">
                 <Button
                   variant="outline"
                   size="sm"
@@ -168,6 +181,14 @@ function AdminResume() {
                   pending={remove.isPending}
                 />
               </div>
+              <RowMenu
+                label={row.version_label || "this version"}
+                actionLabel="Set Active"
+                actionDisabled={row.is_active || activate.isPending}
+                onAction={() => activate.mutate(row.id)}
+                onConfirmDelete={() => remove.mutate(row.id)}
+                pending={remove.isPending}
+              />
             </td>
           </tr>
         ))}

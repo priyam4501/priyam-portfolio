@@ -13,6 +13,7 @@ import {
   OrderControls,
   TagInput,
   ToggleRow,
+  RowMenu,
 } from "@/components/admin/form-kit";
 import { Button } from "@/components/ui/button";
 import {
@@ -170,19 +171,23 @@ function AdminExperience() {
         {!isLoading && rows.length === 0 && <EmptyRow colSpan={6}>No roles yet.</EmptyRow>}
         {rows.map((row, index) => (
           <tr key={row.id} className="border-t border-border">
-            <td className="px-4 py-3 font-medium">{row.company}</td>
-            <td className="px-4 py-3 text-muted-foreground">{row.role}</td>
-            <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+            <td data-cell="title" className="px-4 py-3 font-medium">
+              {row.company}
+            </td>
+            <td data-label="Role" className="px-4 py-3 text-muted-foreground">
+              {row.role}
+            </td>
+            <td data-label="Dates" className="px-4 py-3 font-mono text-xs text-muted-foreground">
               {formatMonthYear(row.start_date)} — {formatMonthYear(row.end_date) ?? "Present"}
             </td>
-            <td className="px-4 py-3">
+            <td data-label="Published" className="px-4 py-3">
               <Switch
                 checked={row.is_published}
                 aria-label={`Published: ${row.company}`}
                 onCheckedChange={(value) => toggle.mutate({ id: row.id, value })}
               />
             </td>
-            <td className="px-4 py-3">
+            <td data-label="Order" className="px-4 py-3">
               <OrderControls
                 label={row.company}
                 order={row.display_order}
@@ -192,8 +197,8 @@ function AdminExperience() {
                 onMove={(direction) => move(index, direction)}
               />
             </td>
-            <td className="px-4 py-3">
-              <div className="flex justify-end gap-2">
+            <td data-cell="actions" className="px-4 py-3">
+              <div className="hidden justify-end gap-2 md:flex">
                 <Button variant="outline" size="sm" onClick={() => openEdit(row)}>
                   <Pencil className="size-3.5" />
                   Edit
@@ -204,6 +209,13 @@ function AdminExperience() {
                   pending={remove.isPending}
                 />
               </div>
+              <RowMenu
+                label={`${row.role} @ ${row.company}`}
+                actionLabel="Edit"
+                onAction={() => openEdit(row)}
+                onConfirmDelete={() => remove.mutate(row.id)}
+                pending={remove.isPending}
+              />
             </td>
           </tr>
         ))}

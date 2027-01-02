@@ -13,6 +13,7 @@ import {
   OrderControls,
   SelectField,
   ToggleRow,
+  RowMenu,
 } from "@/components/admin/form-kit";
 import { Button } from "@/components/ui/button";
 import {
@@ -193,9 +194,13 @@ function AdminSkills() {
         {!isLoading && visible.length === 0 && <EmptyRow colSpan={7}>No skills here yet.</EmptyRow>}
         {visible.map((row, index) => (
           <tr key={row.id} className="border-t border-border">
-            <td className="px-4 py-3 font-medium">{row.name}</td>
-            <td className="px-4 py-3 text-muted-foreground">{row.category}</td>
-            <td className="px-4 py-3">
+            <td data-cell="title" className="px-4 py-3 font-medium">
+              {row.name}
+            </td>
+            <td data-label="Category" className="px-4 py-3 text-muted-foreground">
+              {row.category}
+            </td>
+            <td data-label="Proficiency" className="px-4 py-3">
               <span className="flex gap-1" aria-label={`Proficiency ${row.proficiency} of 5`}>
                 {[1, 2, 3, 4, 5].map((dot) => (
                   <span
@@ -207,17 +212,17 @@ function AdminSkills() {
                 ))}
               </span>
             </td>
-            <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+            <td data-label="Icon" className="px-4 py-3 font-mono text-xs text-muted-foreground">
               {row.icon_key ?? "—"}
             </td>
-            <td className="px-4 py-3">
+            <td data-label="Published" className="px-4 py-3">
               <Switch
                 checked={row.is_published}
                 aria-label={`Published: ${row.name}`}
                 onCheckedChange={(value) => toggle.mutate({ id: row.id, value })}
               />
             </td>
-            <td className="px-4 py-3">
+            <td data-label="Order" className="px-4 py-3">
               <OrderControls
                 label={row.name}
                 order={row.display_order}
@@ -227,8 +232,8 @@ function AdminSkills() {
                 onMove={(direction) => move(index, direction)}
               />
             </td>
-            <td className="px-4 py-3">
-              <div className="flex justify-end gap-2">
+            <td data-cell="actions" className="px-4 py-3">
+              <div className="hidden justify-end gap-2 md:flex">
                 <Button variant="outline" size="sm" onClick={() => openEdit(row)}>
                   <Pencil className="size-3.5" />
                   Edit
@@ -239,6 +244,13 @@ function AdminSkills() {
                   pending={remove.isPending}
                 />
               </div>
+              <RowMenu
+                label={row.name}
+                actionLabel="Edit"
+                onAction={() => openEdit(row)}
+                onConfirmDelete={() => remove.mutate(row.id)}
+                pending={remove.isPending}
+              />
             </td>
           </tr>
         ))}

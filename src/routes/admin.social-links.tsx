@@ -13,6 +13,7 @@ import {
   OrderControls,
   SelectField,
   ToggleRow,
+  RowMenu,
 } from "@/components/admin/form-kit";
 import { Button } from "@/components/ui/button";
 import {
@@ -169,18 +170,23 @@ function AdminSocialLinks() {
         {!isLoading && rows.length === 0 && <EmptyRow colSpan={5}>No links yet.</EmptyRow>}
         {rows.map((row, index) => (
           <tr key={row.id} className="border-t border-border">
-            <td className="px-4 py-3 font-medium">{row.platform}</td>
-            <td className="max-w-[320px] truncate px-4 py-3 font-mono text-xs text-muted-foreground">
+            <td data-cell="title" className="px-4 py-3 font-medium">
+              {row.platform}
+            </td>
+            <td
+              data-label="URL"
+              className="max-w-[320px] truncate px-4 py-3 font-mono text-xs text-muted-foreground"
+            >
               {row.url}
             </td>
-            <td className="px-4 py-3">
+            <td data-label="Published" className="px-4 py-3">
               <Switch
                 checked={row.is_published}
                 aria-label={`Published: ${row.platform}`}
                 onCheckedChange={(value) => toggle.mutate({ id: row.id, value })}
               />
             </td>
-            <td className="px-4 py-3">
+            <td data-label="Order" className="px-4 py-3">
               <OrderControls
                 label={row.platform}
                 order={row.display_order}
@@ -190,8 +196,8 @@ function AdminSocialLinks() {
                 onMove={(direction) => move(index, direction)}
               />
             </td>
-            <td className="px-4 py-3">
-              <div className="flex justify-end gap-2">
+            <td data-cell="actions" className="px-4 py-3">
+              <div className="hidden justify-end gap-2 md:flex">
                 <Button variant="outline" size="sm" onClick={() => openEdit(row)}>
                   <Pencil className="size-3.5" />
                   Edit
@@ -202,6 +208,13 @@ function AdminSocialLinks() {
                   pending={remove.isPending}
                 />
               </div>
+              <RowMenu
+                label={row.platform}
+                actionLabel="Edit"
+                onAction={() => openEdit(row)}
+                onConfirmDelete={() => remove.mutate(row.id)}
+                pending={remove.isPending}
+              />
             </td>
           </tr>
         ))}

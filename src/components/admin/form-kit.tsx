@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Loader2, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, EllipsisVertical, Loader2, Trash2, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import {
@@ -12,6 +12,12 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 
@@ -238,39 +244,126 @@ export function DeleteButton({
   pending,
 }: {
   label: string;
-  description?: string;
+  description?: string | undefined;
   onConfirm: () => void;
-  pending?: boolean;
+  pending?: boolean | undefined;
 }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="ghost" size="sm" aria-label={`Delete ${label}`} onClick={() => setOpen(true)}>
+      <Button
+        variant="ghost"
+        size="sm"
+        aria-label={`Delete ${label}`}
+        onClick={() => setOpen(true)}
+      >
         <Trash2 className="size-3.5 text-destructive" />
       </Button>
-      <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete “{label}”?</AlertDialogTitle>
-            <AlertDialogDescription>
-              {description ?? "This permanently removes the entry. This cannot be undone."}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              disabled={pending}
-              onClick={() => {
-                onConfirm();
-                setOpen(false);
-              }}
-            >
-              Delete
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDelete
+        open={open}
+        onOpenChange={setOpen}
+        label={label}
+        description={description}
+        onConfirm={onConfirm}
+        pending={pending}
+      />
     </>
+  );
+}
+
+function ConfirmDelete({
+  open,
+  onOpenChange,
+  label,
+  description,
+  onConfirm,
+  pending,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  label: string;
+  description?: string | undefined;
+  onConfirm: () => void;
+  pending?: boolean | undefined;
+}) {
+  return (
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete “{label}”?</AlertDialogTitle>
+          <AlertDialogDescription>
+            {description ?? "This permanently removes the entry. This cannot be undone."}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            disabled={pending}
+            onClick={() => {
+              onConfirm();
+              onOpenChange(false);
+            }}
+          >
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+// Phone-only "⋮" menu for a row card. Pass onConfirmDelete to get the built-in
+// confirmation, or onDelete if the page shows its own.
+export function RowMenu({
+  label,
+  actionLabel,
+  onAction,
+  actionDisabled,
+  onDelete,
+  onConfirmDelete,
+  pending,
+}: {
+  label: string;
+  actionLabel: string;
+  onAction: () => void;
+  actionDisabled?: boolean | undefined;
+  onDelete?: (() => void) | undefined;
+  onConfirmDelete?: (() => void) | undefined;
+  pending?: boolean | undefined;
+}) {
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <div className="md:hidden">
+      {/* Non-modal so a dialog opened from the menu keeps focus and clicks. */}
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger
+          aria-label={`Options for ${label}`}
+          className="flex size-11 items-center justify-center text-muted-foreground hover:text-accent"
+        >
+          <EllipsisVertical className="size-5" aria-hidden />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="min-w-40">
+          <DropdownMenuItem className="py-3" disabled={actionDisabled ?? false} onSelect={onAction}>
+            {actionLabel}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            className="py-3 text-destructive focus:text-destructive"
+            onSelect={onDelete ?? (() => setConfirming(true))}
+          >
+            Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {onConfirmDelete && (
+        <ConfirmDelete
+          open={confirming}
+          onOpenChange={setConfirming}
+          label={label}
+          onConfirm={onConfirmDelete}
+          pending={pending}
+        />
+      )}
+    </div>
   );
 }
 
@@ -284,8 +377,8 @@ export function AdminTable({
   minWidth?: number;
 }) {
   return (
-    <div className="mt-6 overflow-x-auto rounded-xl border border-border">
-      <table className="w-full text-sm" style={{ minWidth }}>
+    <div className="mt-6 overflow-x-auto md:rounded-xl md:border md:border-border">
+      <table className="admin-table w-full text-sm" style={{ minWidth }}>
         <thead className="bg-surface/50 text-left">
           <tr className="label-mono text-xs text-muted-foreground">
             {columns.map((column) => (

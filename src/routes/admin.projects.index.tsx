@@ -1,5 +1,6 @@
+import { RowMenu } from "@/components/admin/form-kit";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -37,6 +38,7 @@ export const Route = createFileRoute("/admin/projects/")({
 
 function AdminProjectsList() {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [pendingDelete, setPendingDelete] = useState<AdminProjectRow | null>(null);
 
   const {
@@ -114,8 +116,8 @@ function AdminProjectsList() {
         </p>
       )}
 
-      <div className="mt-6 overflow-x-auto rounded-xl border border-border">
-        <table className="w-full min-w-[900px] text-sm">
+      <div className="mt-6 overflow-x-auto md:rounded-xl md:border md:border-border">
+        <table className="admin-table w-full text-sm md:min-w-[900px]">
           <thead className="bg-surface/50 text-left">
             <tr className="label-mono text-xs text-muted-foreground">
               <th className="px-4 py-3 font-normal">Cover</th>
@@ -144,7 +146,7 @@ function AdminProjectsList() {
             )}
             {projects.map((project, index) => (
               <tr key={project.id} className="border-t border-border">
-                <td className="px-4 py-3">
+                <td data-cell="cover" className="px-4 py-3">
                   {project.cover_image_url ? (
                     <img
                       src={project.cover_image_url}
@@ -155,12 +157,14 @@ function AdminProjectsList() {
                     <div className="bg-muted h-10 w-16 rounded" aria-hidden />
                   )}
                 </td>
-                <td className="px-4 py-3">
+                <td data-cell="title" className="px-4 py-3">
                   <p className="font-medium">{project.title}</p>
                   <p className="font-mono text-xs text-muted-foreground">/{project.slug}</p>
                 </td>
-                <td className="px-4 py-3 text-muted-foreground">{project.category}</td>
-                <td className="px-4 py-3">
+                <td data-label="Category" className="px-4 py-3 text-muted-foreground">
+                  {project.category}
+                </td>
+                <td data-label="Published" className="px-4 py-3">
                   <Switch
                     checked={project.is_published}
                     aria-label={`Published: ${project.title}`}
@@ -169,7 +173,7 @@ function AdminProjectsList() {
                     }
                   />
                 </td>
-                <td className="px-4 py-3">
+                <td data-label="Featured" className="px-4 py-3">
                   <Switch
                     checked={project.is_featured}
                     aria-label={`Featured: ${project.title}`}
@@ -178,7 +182,7 @@ function AdminProjectsList() {
                     }
                   />
                 </td>
-                <td className="px-4 py-3">
+                <td data-label="Order" className="px-4 py-3">
                   <div className="flex items-center gap-1">
                     <span className="font-mono text-xs text-muted-foreground">
                       {project.display_order}
@@ -203,8 +207,8 @@ function AdminProjectsList() {
                     </button>
                   </div>
                 </td>
-                <td className="px-4 py-3">
-                  <div className="flex justify-end gap-2">
+                <td data-cell="actions" className="px-4 py-3">
+                  <div className="hidden justify-end gap-2 md:flex">
                     <Button asChild variant="outline" size="sm">
                       <Link to="/admin/projects/$id/edit" params={{ id: project.id }}>
                         <Pencil className="size-3.5" />
@@ -220,6 +224,14 @@ function AdminProjectsList() {
                       <Trash2 className="size-3.5 text-destructive" />
                     </Button>
                   </div>
+                  <RowMenu
+                    label={project.title}
+                    actionLabel="Edit"
+                    onAction={() =>
+                      void navigate({ to: "/admin/projects/$id/edit", params: { id: project.id } })
+                    }
+                    onDelete={() => setPendingDelete(project)}
+                  />
                 </td>
               </tr>
             ))}
