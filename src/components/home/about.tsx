@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { Reveal, RevealItem } from "@/components/motion/reveal";
-import type { Profile, Role, Skill } from "@/lib/content";
+import type { Profile, Skill } from "@/lib/content";
 import monolith from "@/assets/devverse/manifesto-monolith.jpg";
 import concurrency from "@/assets/devverse/snippet-concurrency.svg";
 import integrity from "@/assets/devverse/snippet-integrity.svg";
@@ -17,24 +17,17 @@ const SNIPPETS = [
 
 export function About({
   profile,
-  roles,
+  experienceYears,
   projectCount,
   skills,
 }: {
   profile: Profile | null;
-  roles: Role[];
+  experienceYears: string;
   projectCount: number;
   skills: Skill[];
 }) {
   const [active, setActive] = useState(0);
   const snippet = SNIPPETS[active] ?? SNIPPETS[0];
-
-  const earliest = roles[roles.length - 1]?.startDate;
-  const startYear = earliest ? Number(earliest.split(" ")[1]) : null;
-  const years =
-    startYear && !Number.isNaN(startYear)
-      ? `${Math.max(1, new Date().getFullYear() - startYear)}+`
-      : "—";
 
   const topSkills = skills
     .filter((s) => s.level >= 4)
@@ -43,7 +36,7 @@ export function About({
     .join(" · ");
 
   const stats = [
-    { value: years, label: "Years experience" },
+    { value: experienceYears, label: "Years experience" },
     { value: `${projectCount}+`, label: "Projects shipped" },
     { value: topSkills || "Full-stack", label: "Core stack" },
     { value: profile?.location ?? "Remote", label: "Based in" },

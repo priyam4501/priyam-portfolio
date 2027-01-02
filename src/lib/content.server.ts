@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
 import {
+  experienceYearsLabel,
   mapProject,
   mapRole,
   mapSkill,
@@ -56,7 +57,7 @@ const PROJECT_COLUMNS =
 
 export async function fetchHomeData() {
   const db = client();
-  const [profile, projects, skills, experience, socials, resume, total] = await Promise.all([
+  const [profile, projects, skills, experience, socials, resume, total, timeline] = await Promise.all([
     db.from("profile").select("*").limit(1).maybeSingle(),
     db
       .from("projects")
@@ -88,6 +89,8 @@ export async function fetchHomeData() {
       .limit(1)
       .maybeSingle(),
     db.from("projects").select("slug", { count: "exact", head: true }).eq("is_published", true),
+    // Every published entry, not only the 3 shown in the home page timeline.
+    db.from("experience").select("start_date,end_date").eq("is_published", true),
   ]);
 
   if (profile.error) throw new Error(profile.error.message);
@@ -101,6 +104,7 @@ export async function fetchHomeData() {
     socials: mapSocials(unwrap<any[]>(socials)),
     resume: mapResume(resume.data),
     projectCount: total.count ?? 0,
+    experienceYears: experienceYearsLabel(unwrap<any[]>(timeline)),
   };
 }
 
