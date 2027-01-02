@@ -163,3 +163,15 @@
   border-block: 1px solid var(--line-subtle);
   padding-block: 1.25rem;
 }
+
+/* Stats: 2 x 2 on tablet and mobile */
+@media (max-width: 1024px) {
+  .manifesto-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+  .manifesto-stats > li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
