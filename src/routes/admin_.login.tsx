@@ -1,4 +1,5 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Loader2 } from "lucide-react";
 import { useState } from "react";
 
 import { VerseToggle } from "@/components/devverse/verse-toggle";
@@ -110,11 +111,19 @@ function AdminLogin() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-md bg-accent px-4 py-2 text-sm font-medium text-background transition hover:opacity-90 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-background transition hover:opacity-90 disabled:opacity-60"
           >
+            {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
             {busy ? "Signing in…" : "Sign in"}
           </button>
         </form>
+
+        <Link
+          to="/"
+          className="mt-4 block text-center text-sm text-muted-foreground transition hover:text-accent"
+        >
+          ← Back to website
+        </Link>
       </div>
     </main>
   );

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Pencil, Plus } from "lucide-react";
+import { Loader2, Pencil, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
@@ -58,7 +58,11 @@ function AdminSkills() {
   const [editing, setEditing] = useState<{ id: string | null; values: SkillValues } | null>(null);
   const [errors, setErrors] = useState<Errors>({});
 
-  const { data: rows = [], isLoading, error } = useQuery({
+  const {
+    data: rows = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["admin", "skills"],
     queryFn: listSkills,
   });
@@ -70,7 +74,8 @@ function AdminSkills() {
   );
 
   const save = useMutation({
-    mutationFn: ({ id, values }: { id: string | null; values: SkillValues }) => saveSkill(id, values),
+    mutationFn: ({ id, values }: { id: string | null; values: SkillValues }) =>
+      saveSkill(id, values),
     onSuccess: () => {
       toast.success("Skill saved.");
       setEditing(null);
@@ -87,7 +92,8 @@ function AdminSkills() {
   });
 
   const reorder = useMutation({
-    mutationFn: (payload: { id: string; display_order: number }[]) => reorderRows("skills", payload),
+    mutationFn: (payload: { id: string; display_order: number }[]) =>
+      reorderRows("skills", payload),
     onSuccess: refresh,
     onError: (e: Error) => toast.error(e.message),
   });
@@ -267,7 +273,10 @@ function AdminSkills() {
                 />
               </div>
 
-              <Field label={`Proficiency: ${editing.values.proficiency} / 5`} error={errors.proficiency}>
+              <Field
+                label={`Proficiency: ${editing.values.proficiency} / 5`}
+                error={errors.proficiency}
+              >
                 <div className="flex gap-2">
                   {[1, 2, 3, 4, 5].map((level) => (
                     <button
@@ -309,6 +318,7 @@ function AdminSkills() {
               Cancel
             </Button>
             <Button onClick={submit} disabled={save.isPending}>
+              {save.isPending && <Loader2 className="size-4 animate-spin" />}
               Save skill
             </Button>
           </DialogFooter>

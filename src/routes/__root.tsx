@@ -135,13 +135,16 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const reduced = useReducedMotion();
+  // Admin sections share one key so the sidebar and header stay put.
+  const pageKey =
+    pathname.startsWith("/admin") && pathname !== "/admin/login" ? "/admin" : pathname;
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={pathname}
+          key={pageKey}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

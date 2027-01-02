@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Pencil, Plus } from "lucide-react";
+import { Loader2, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -59,7 +59,11 @@ function AdminExperience() {
   );
   const [errors, setErrors] = useState<Errors>({});
 
-  const { data: rows = [], isLoading, error } = useQuery({
+  const {
+    data: rows = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["admin", "experience"],
     queryFn: listExperience,
   });
@@ -221,7 +225,10 @@ function AdminExperience() {
                   />
                 </Field>
                 <Field label="Role" error={errors.role}>
-                  <Input value={editing.values.role} onChange={(e) => set("role", e.target.value)} />
+                  <Input
+                    value={editing.values.role}
+                    onChange={(e) => set("role", e.target.value)}
+                  />
                 </Field>
                 <Field label="Location" error={errors.location}>
                   <Input
@@ -256,11 +263,7 @@ function AdminExperience() {
                 </Field>
               </div>
 
-              <Field
-                label="Highlights"
-                hint="One bullet per line."
-                error={errors.description}
-              >
+              <Field label="Highlights" hint="One bullet per line." error={errors.description}>
                 <Textarea
                   rows={6}
                   value={editing.values.description}
@@ -288,6 +291,7 @@ function AdminExperience() {
               Cancel
             </Button>
             <Button onClick={submit} disabled={save.isPending}>
+              {save.isPending && <Loader2 className="size-4 animate-spin" />}
               Save role
             </Button>
           </DialogFooter>

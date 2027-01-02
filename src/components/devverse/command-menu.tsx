@@ -80,6 +80,7 @@ export function CommandMenu({
           },
         ]
       : []),
+    { label: "Admin Login", hint: "RESTRICTED", run: () => void navigate({ to: "/admin" }) },
     { label: "Toggle Starfield Warp Boost", hint: "DEV-VERSE", run: toggleWarp },
   ];
 

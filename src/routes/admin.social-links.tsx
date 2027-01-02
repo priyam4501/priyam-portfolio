@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Pencil, Plus } from "lucide-react";
+import { Loader2, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -58,7 +58,11 @@ function AdminSocialLinks() {
   );
   const [errors, setErrors] = useState<Errors>({});
 
-  const { data: rows = [], isLoading, error } = useQuery({
+  const {
+    data: rows = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["admin", "social-links"],
     queryFn: listSocialLinks,
   });
@@ -245,6 +249,7 @@ function AdminSocialLinks() {
               Cancel
             </Button>
             <Button onClick={submit} disabled={save.isPending}>
+              {save.isPending && <Loader2 className="size-4 animate-spin" />}
               Save link
             </Button>
           </DialogFooter>

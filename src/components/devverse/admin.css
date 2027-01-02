@@ -14,3 +14,8 @@ body:has(.dv-admin) {
 .dv-admin .admin-nav-link[data-status="active"] {
   border-left-color: var(--accent-solar);
 }
+
+/* Reserve the scrollbar's space so short and long sections don't shift sideways. */
+html:has(.dv-admin) {
+  scrollbar-gutter: stable;
+}

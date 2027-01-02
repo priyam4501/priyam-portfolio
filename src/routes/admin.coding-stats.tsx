@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Pencil, Plus } from "lucide-react";
+import { Loader2, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -64,7 +64,11 @@ function AdminCodingStats() {
   );
   const [errors, setErrors] = useState<Errors>({});
 
-  const { data: rows = [], isLoading, error } = useQuery({
+  const {
+    data: rows = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["admin", "coding-stats"],
     queryFn: listCodingStats,
   });
@@ -285,6 +289,7 @@ function AdminCodingStats() {
               Cancel
             </Button>
             <Button onClick={submit} disabled={save.isPending}>
+              {save.isPending && <Loader2 className="size-4 animate-spin" />}
               Save stat
             </Button>
           </DialogFooter>

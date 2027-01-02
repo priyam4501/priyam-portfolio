@@ -1,17 +1,21 @@
-import { Link, useNavigate, useRouter } from "@tanstack/react-router";
+import { useIsFetching, useIsMutating } from "@tanstack/react-query";
+import { Link, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import {
+  ArrowLeft,
   Braces,
   Briefcase,
   FileText,
   FolderKanban,
   LayoutDashboard,
   Link2,
+  Loader2,
   LogOut,
   User,
   Wrench,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
+import { AdminContentSkeleton } from "@/components/admin/admin-skeleton";
 import { VerseToggle } from "@/components/devverse/verse-toggle";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -26,13 +30,36 @@ const NAV = [
   { label: "Resume", icon: FileText, to: "/admin/resume", exact: false },
 ] as const;
 
+// Shortest time the skeleton stays up, so cached sections don't just flicker.
+const MIN_SKELETON_MS = 400;
+
 const navItemClass = "admin-nav-link flex items-center gap-2 px-3 py-2 transition";
 
 export function AdminShell({ email, children }: { email: string; children: ReactNode }) {
   const navigate = useNavigate();
   const router = useRouter();
 
+  const [signingOut, setSigningOut] = useState(false);
+
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [settledPath, setSettledPath] = useState<string | null>(null);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettledPath(pathname), MIN_SKELETON_MS);
+    return () => clearTimeout(timer);
+  }, [pathname]);
+  // Only first-time loads count; background refreshes keep the page visible.
+  const loading = useIsFetching({
+    queryKey: ["admin"],
+    predicate: (query) => query.state.data === undefined,
+  });
+  // The next page isn't rendered until the route's session check has finished.
+  const routing = useRouterState({ select: (s) => s.isLoading });
+  const showSkeleton = settledPath !== pathname || routing || loading > 0;
+  // Saves, deletes, publish toggles and reordering.
+  const mutating = useIsMutating();
+
   async function signOut() {
+    setSigningOut(true);
     await supabase.auth.signOut();
     await router.invalidate();
     navigate({ to: "/admin/login", replace: true });
@@ -74,21 +101,48 @@ export function AdminShell({ email, children }: { email: string; children: React
       </aside>
 
       <div className="flex-1">
-        <header className="flex items-center justify-between border-b border-border px-6 py-4">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
           <span className="label-mono text-muted-foreground">{email}</span>
           <div className="flex items-center gap-3">
+            {mutating > 0 && (
+              <span
+                role="status"
+                className="label-mono flex items-center gap-2 text-muted-foreground"
+              >
+                <Loader2 className="size-4 animate-spin text-accent" aria-hidden />
+                Working…
+              </span>
+            )}
             <VerseToggle />
+            <Link
+              to="/"
+              className="flex items-center gap-2 whitespace-nowrap rounded-md border border-border px-3 py-1.5 text-sm transition hover:border-accent hover:text-accent"
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+              View Site
+            </Link>
             <button
               type="button"
               onClick={signOut}
+              disabled={signingOut}
               className="flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm transition hover:border-accent hover:text-accent"
             >
-              <LogOut className="size-4" aria-hidden />
-              Sign Out
+              {signingOut ? (
+                <Loader2 className="size-4 animate-spin" aria-hidden />
+              ) : (
+                <LogOut className="size-4" aria-hidden />
+              )}
+              {signingOut ? "Signing Out…" : "Sign Out"}
             </button>
           </div>
         </header>
-        <main className="px-6 py-8">{children}</main>
+        <main className="px-6 py-8">
+          {showSkeleton && <AdminContentSkeleton pathname={pathname} />}
+          {/* Stays mounted while hidden so the page can load its data. */}
+          <div hidden={showSkeleton} className="motion-safe:animate-in motion-safe:fade-in">
+            {children}
+          </div>
+        </main>
       </div>
     </div>
   );
